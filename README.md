@@ -4,6 +4,12 @@ Loja virtual com catálogo, sacola, checkout, pagamento por Pix e cartão (Merca
 
 Roda na **Cloudflare**: o servidor é um Worker e o banco de dados é o D1. Para uma loja pequena, o plano gratuito da Cloudflare costuma bastar.
 
+## Modelo de demonstração (GitHub Pages)
+
+A pasta `docs/` tem uma versão de demonstração que funciona sem servidor, para mostrar a loja para clientes. Nela, o pagamento é simulado e os pedidos ficam salvos só no aparelho de quem está testando. O painel abre em `#painel`, com a senha de demonstração `patty123`.
+
+Ela é publicada pelo GitHub Pages, configurado na branch `main`, pasta `/docs`.
+
 ## O que tem em cada pasta
 
 | Arquivo | Para que serve |
@@ -13,6 +19,7 @@ Roda na **Cloudflare**: o servidor é um Worker e o banco de dados é o D1. Para
 | `src/catalog.js` | Lista de produtos, preços iniciais e configurações padrão |
 | `schema.sql` | Estrutura do banco de dados |
 | `wrangler.toml` | Configuração da Cloudflare |
+| `docs/` | Modelo de demonstração para o GitHub Pages |
 
 ## Como colocar no ar (uma vez só)
 

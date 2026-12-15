@@ -1,0 +1,16 @@
+name = "patty-sonhos-loja"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "patty-loja"
+database_id = "COLOQUE-AQUI-O-ID-DO-BANCO"
+
+[observability]
+enabled = true

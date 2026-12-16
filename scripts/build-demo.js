@@ -13,7 +13,10 @@ cpSync("demo/demo.js", `${out}/js/demo.js`);
 
 let html = readFileSync("public/index.html", "utf8");
 if (!html.includes("</head>") || !html.includes("</body>")) throw new Error("index.html inesperado");
-html = html.replace("</head>", "<script>window.DEMO=1</script>\n</head>")
+// Por padrão a demonstração não tem painel (só a loja, para mostrar a clientes).
+// Para incluir o painel: npm run demo -- --com-painel
+const painel = process.argv.includes("--com-painel");
+html = html.replace("</head>", `<script>window.DEMO=1${painel ? "" : ";window.SEM_PAINEL=1"}</script>\n</head>`)
   .replace("</body>", '<script type="module" src="js/demo.js"></script>\n</body>');
 writeFileSync(`${out}/index.html`, html);
 writeFileSync(`${out}/.nojekyll`, "");

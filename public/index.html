@@ -1352,7 +1352,7 @@ function applySettings(){
   document.querySelectorAll(".js-order").forEach(a=>{a.href=lojaLink("Olá! Vim pelo site e quero tirar uma dúvida.");a.target="_blank";a.rel="noopener"});
   const igf=$("ig-foot"); igf.href="https://instagram.com/"+(S().instagram||""); igf.textContent="@"+(S().instagram||""); igf.target="_blank"; igf.rel="noopener";
   const d=$("demo");
-  if(CAT.demo){d.innerHTML='Modo demonstração: pagamentos simulados e pedidos salvos só neste aparelho. <a href="#painel">Abrir painel da loja</a>';d.hidden=false}
+  if(CAT.demo){d.innerHTML=window.SEM_PAINEL?'Site de demonstração: os pagamentos são simulados, nenhum valor é cobrado.':'Modo demonstração: pagamentos simulados e pedidos salvos só neste aparelho. <a href="#painel">Abrir painel da loja</a>';d.hidden=false}
   else d.hidden=CAT.modo!=="teste";
   const av=(S().avisos||[]).filter(Boolean), tb=document.querySelector(".topbar");
   tb.hidden=!av.length; tb.innerHTML=av.map((a,i)=>`<span${i?"":' class="on"'}>${esc(a)}</span>`).join("");
@@ -1382,7 +1382,7 @@ $("paydlg").addEventListener("cancel",e=>{e.preventDefault()}); // tecla Esc nã
 
 function route(){
   const h=location.hash.slice(1);
-  const v=h==="painel"?"admin":h==="acompanhar"?"track":"store";
+  const v=h==="painel"&&!window.SEM_PAINEL?"admin":h==="acompanhar"?"track":"store";
   const was=document.body.dataset.view; document.body.dataset.view=v;
   if(v==="admin"&&was!=="admin") renderAdmin();
   if(v==="track") trackStart();

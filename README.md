@@ -6,17 +6,25 @@ Roda na **Cloudflare**: o servidor é um Worker e o banco de dados é o D1. Para
 
 ## Modelo de demonstração (GitHub Pages)
 
-A pasta `docs/` tem uma versão de demonstração que funciona sem servidor, para mostrar a loja para clientes. Nela, o pagamento é simulado e os pedidos ficam salvos só no aparelho de quem está testando. O painel abre em `#painel`, com a senha de demonstração `patty123`.
+A pasta `docs/` tem a demonstração, para mostrar a loja para clientes. É **a mesma página e o mesmo código do servidor** da loja real, rodando dentro do navegador: o pagamento é simulado e os pedidos, produtos e fotos ficam salvos só no aparelho de quem está testando. O painel abre em `#painel`, com a senha de demonstração `patty123`.
 
-Ela é publicada pelo GitHub Pages, configurado na branch `main`, pasta `/docs`.
+A demonstração é montada a partir da loja real. Depois de mudar `public/` ou `src/`, rode:
+```bash
+npm run demo
+```
+Ela é publicada pelo GitHub Pages (branch `main`).
 
 ## O que tem em cada pasta
 
 | Arquivo | Para que serve |
 |---|---|
 | `public/` | O site: `index.html` e as fotos em `img/` |
-| `src/worker.js` | O servidor: pedidos, pagamentos, acompanhamento e painel |
-| `src/catalog.js` | Lista de produtos, preços iniciais e configurações padrão |
+| `src/app.js` | As regras e rotas da loja: pedidos, pagamentos, cupons, produtos e painel |
+| `src/shop.js` | Cálculo de preço, frete e cupom, e o código Pix "copia e cola" |
+| `src/worker.js` | Liga a loja ao banco de dados da Cloudflare |
+| `src/catalog.js` | Produtos iniciais e configurações padrão |
+| `public/js/qr.js` | Desenha o QR Code do Pix |
+| `demo/demo.js` | Faz a demonstração funcionar no navegador |
 | `schema.sql` | Estrutura do banco de dados |
 | `wrangler.toml` | Configuração da Cloudflare |
 | `docs/` | Modelo de demonstração para o GitHub Pages |
@@ -53,38 +61,42 @@ Você precisa do Node.js instalado e de uma conta na Cloudflare.
 
 Enquanto o Mercado Pago não estiver ligado, a loja fica em **modo de teste**: aparece uma faixa avisando, e a cliente vê o botão "Simular pagamento aprovado".
 
-## Ligar o Mercado Pago
+## Formas de pagamento
 
-1. A loja cria uma conta no Mercado Pago, de preferência no CNPJ, e entra em **Suas integrações → Criar aplicação**.
-2. Em **Credenciais de produção**, copie o **Access Token**, que começa com `APP_USR-`.
-3. Salve o token no servidor. O comando pede para você colar o token.
-   ```bash
-   npx wrangler secret put MP_ACCESS_TOKEN
-   ```
-4. Recomendado: em **Webhooks**, cadastre a URL `https://SEU-SITE/api/mp/webhook` com o evento **Pagamentos**. Copie a **assinatura secreta** e salve com:
-   ```bash
-   npx wrangler secret put MP_WEBHOOK_SECRET
-   ```
-   Assim o servidor confere se cada aviso de pagamento veio mesmo do Mercado Pago. O servidor também consulta o pagamento direto no Mercado Pago antes de aprovar o pedido.
+Tudo é configurado no painel, aba **Pagamentos**. Enquanto nada estiver ligado, a loja fica em **modo de teste** (pagamento simulado).
 
-**Para testar antes de vender:** use primeiro o **token de teste** (começa com `TEST-`) e as contas de teste do Mercado Pago. Depois troque pelo token de produção repetindo o passo 3.
+**1. Pix direto na chave da loja (sem taxa).** Cadastre o tipo da chave, a chave, o nome e a cidade de quem recebe. O site gera para cada pedido um Pix "copia e cola" e o QR Code com o valor exato, no padrão do Banco Central. O dinheiro cai direto na conta da loja. Como o banco não avisa o site, a loja confere o Pix no app do banco e toca em **Confirmar: Pix recebido** na ficha do pedido. Use o botão **Testar com Pix de R$ 0,01** para conferir se o nome certo aparece no banco.
 
-## Como o pagamento funciona
+**2. Mercado Pago (aprova sozinho + cartão).**
+1. Entre em mercadopago.com.br/developers com a conta da loja e clique em **Criar aplicação** (Pagamentos on-line).
+2. Em **Credenciais de produção**, copie o **Access Token** (começa com `APP_USR-`).
+3. Cole no painel, aba Pagamentos, e toque em **Conectar**. O token fica só no banco de dados do servidor e nunca vai para o navegador.
 
-- **Pix:** o site mostra o QR e o código "copia e cola", que valem por 30 minutos. Quando o Pix cai, o Mercado Pago avisa o servidor, o pedido vira "Pagamento aprovado" e a tela da cliente atualiza sozinha.
-- **Cartão:** a cliente vai para a página segura do Mercado Pago, paga lá e volta para a página do pedido. **Nenhum dado de cartão passa pelo site.**
-- **Na entrega ou retirada:** o pedido entra como "Pedido recebido" e a loja confirma pelo painel. Essa opção pode ser desligada em Configurações.
-- **Preços:** o servidor recalcula preço, frete e cupom em todo pedido. Mudar o valor no navegador não muda o que a cliente paga.
+Com o Mercado Pago ligado, o Pix é aprovado sozinho quando cai e a cliente pode pagar com cartão na página segura do Mercado Pago. Se a loja tiver também a chave Pix, escolhe no painel por onde o Pix das clientes passa.
+
+Opcional, para quem prefere: o token também pode ficar como segredo do servidor (`npx wrangler secret put MP_ACCESS_TOKEN`). Para conferir a assinatura dos avisos do Mercado Pago, cadastre o webhook `https://SEU-SITE/api/mp/webhook` (evento Pagamentos) e salve a assinatura com `npx wrangler secret put MP_WEBHOOK_SECRET`. Sem isso o servidor já consulta cada pagamento direto no Mercado Pago antes de aprovar.
+
+**3. Na entrega ou retirada:** liga e desliga na mesma aba.
+
+**Preços:** o servidor recalcula preço, frete e cupom em todo pedido. Mudar o valor no navegador não muda o que a cliente paga.
+
+## Aviso de pedido novo
+
+- **Painel aberto:** a lista atualiza a cada 30 segundos e toca um som quando chega pedido (dá para ativar a notificação do aparelho).
+- **Telegram (automático e grátis):** crie um robô com o @BotFather, cole o token na aba Pagamentos, mande um "oi" para o robô e toque em Conectar. Cada pedido novo e cada Pix aprovado pelo Mercado Pago chega no Telegram.
+- **WhatsApp:** depois de comprar, a cliente toca em "Enviar pedido para a loja" e a mensagem chega pronta no WhatsApp da loja. Mensagens automáticas saindo do número da loja precisam da API oficial do WhatsApp Business (paga, com aprovação da Meta), que não está incluída.
 
 ## Painel da loja
 
 Abra `https://SEU-SITE/#painel` e entre com a senha do passo 5.
 
-- **Pedidos:** números do dia, filtros por etapa e a ficha de cada pedido. Na ficha, a loja muda a etapa, coloca o código de rastreio e avisa a cliente no WhatsApp.
-- **Produtos:** preço, tamanhos esgotados e a opção de esconder um modelo do site.
-- **Configurações:** WhatsApp, Instagram, frete fixo, valor para frete grátis, texto da retirada, cupons (`CODIGO=porcentagem`) e pagamento na entrega.
+- **Pedidos:** números do dia, filtros por etapa e a ficha de cada pedido: mudar a etapa, confirmar Pix na chave, código de rastreio, anotação interna e aviso à cliente no WhatsApp.
+- **Produtos:** criar produto novo (fotos, nome, categoria, preço, tamanhos e descrição), trocar fotos, editar, esconder ou excluir. Preço, esgotados e "no site" mudam direto na lista. As fotos enviadas são cortadas no mesmo tamanho das outras da categoria.
+- **Cupons:** porcentagem, valor fixo ou frete grátis, com compra mínima, data de validade, liga/desliga e quantas vezes cada um foi usado.
+- **Pagamentos:** Pix na chave, Mercado Pago, cartão, pagamento na entrega e avisos de pedido.
+- **Loja:** WhatsApp, Instagram, frete, texto da retirada e os avisos da faixa rosa do topo.
 
-A cliente acompanha o pedido em `https://SEU-SITE/#acompanhar`, com o número do pedido e os 4 últimos dígitos do telefone.
+A cliente acompanha o pedido em `https://SEU-SITE/#acompanhar`, com o número do pedido e os 4 últimos dígitos do telefone. Se o Pix ainda não foi pago, o QR Code e o código aparecem de novo ali.
 
 ## Domínio próprio
 
@@ -92,14 +104,7 @@ Registre o domínio, por exemplo `pattysonhosmoda.com.br` no Registro.br. Depois
 
 ## Adicionar ou trocar produtos
 
-1. Coloque a foto em `public/img/`, de preferência no mesmo tamanho das outras da categoria.
-2. Adicione o nome em `src/catalog.js`.
-3. Publique de novo:
-   ```bash
-   npm run deploy
-   ```
-
-Preço, esgotados e "no site" são alterados pelo painel, sem precisar publicar de novo.
+Pelo painel, aba **Produtos** (botão **+ Novo produto** ou **Editar**). Não precisa publicar o site de novo.
 
 ## Rodar no seu computador
 

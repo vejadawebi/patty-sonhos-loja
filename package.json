@@ -5,7 +5,11 @@
     "dev": "wrangler dev",
     "db:local": "wrangler d1 execute patty-loja --local --file=schema.sql",
     "db:remote": "wrangler d1 execute patty-loja --remote --file=schema.sql",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "demo": "node scripts/build-demo.js"
   },
-  "devDependencies": { "wrangler": "^4.0.0" }
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "type": "module"
 }

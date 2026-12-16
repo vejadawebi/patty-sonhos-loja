@@ -1,5 +1,5 @@
-// Catálogo base da loja. Preço, esgotados e "no site" podem ser alterados pelo painel
-// (ficam salvos no banco e têm prioridade sobre os valores daqui).
+// Catálogo inicial da loja. Tudo aqui pode ser alterado pelo painel
+// (nome, foto, preço, tamanhos, esgotados, “no site”), e o painel também cria produtos novos.
 const ADULT = ["P", "M", "G", "GG"];
 const KIDS = ["2", "4", "6", "8", "10", "12"];
 
@@ -14,16 +14,19 @@ const EXTRA = { "fem-6": 64.9, "fem-9": 64.9, "fem-10": 64.9, "masc-1": 99.9, "m
 
 export const CATS = { bd: "Baby doll", fem: "Feminino", masc: "Masculino", kids: "Kids", dest: "Destaque" };
 
+// Tamanho das fotos de cada categoria (todas da mesma categoria ficam iguais)
+export const PHOTO = { bd: [800, 1000], fem: [720, 1200], masc: [720, 1200], kids: [900, 1200], dest: [800, 1000] };
+
 export const PRODUCTS = [
   ...Object.entries(NAMES).flatMap(([cat, names]) =>
     names.map((name, i) => {
       const id = `${cat}-${i + 1}`;
-      return { id, name, cat, img: `img/${id}.webp`, price: EXTRA[id] ?? BASE[cat], sizes: cat === "kids" ? KIDS : ADULT };
+      return { id, name, cat, imgs: [`img/${id}.webp`], price: EXTRA[id] ?? BASE[cat], sizes: cat === "kids" ? KIDS : ADULT, desc: "" };
     })),
-  { id: "cer", name: "Cerejinhas", cat: "dest", img: "img/cer-1.webp", price: BASE.dest, sizes: ADULT,
-    desc: "Blusinha e short marinho com cerejas vermelhas.", imgs: ["cer-1", "cer-2", "cer-3", "cer-tec"] },
-  { id: "urso", name: "Ursinhos menta", cat: "dest", img: "img/urso-1.webp", price: BASE.dest, sizes: ADULT,
-    desc: "Conjunto verde-menta com ursinhos e corações.", imgs: ["urso-1", "urso-tec"] },
+  { id: "cer", name: "Cerejinhas", cat: "dest", price: BASE.dest, sizes: ADULT,
+    desc: "Blusinha e short marinho com cerejas vermelhas.", imgs: ["cer-1", "cer-2", "cer-3", "cer-tec"].map((s) => `img/${s}.webp`) },
+  { id: "urso", name: "Ursinhos menta", cat: "dest", price: BASE.dest, sizes: ADULT,
+    desc: "Conjunto verde-menta com ursinhos e corações.", imgs: ["urso-1", "urso-tec"].map((s) => `img/${s}.webp`) },
 ];
 
 export const DEFAULT_SETTINGS = {
@@ -32,6 +35,12 @@ export const DEFAULT_SETTINGS = {
   frete: 12,               // frete fixo em R$
   freteGratis: 200,        // frete grátis acima deste valor (0 = desligado)
   retirada: "Combinamos o endereço e o horário da retirada pelo WhatsApp.",
-  cupons: { BEMVINDA10: 10 }, // código: % de desconto
   aceitaNaEntrega: true,   // aceitar pagamento na entrega/retirada
+  cartao: true,            // aceitar cartão (precisa do Mercado Pago conectado)
+  cupons: [{ code: "BEMVINDA10", tipo: "pct", valor: 10, min: 0, ate: "", ativo: true }],
+  avisos: ["Frete grátis acima de R$ 200", "10% OFF na primeira compra: BEMVINDA10", "Pague no Pix ou cartão"],
+  // Pix: "mp" = pelo Mercado Pago (confirma sozinho) · "chave" = direto na chave da loja (a loja confirma)
+  pix: { modo: "mp", tipo: "", chave: "", nome: "", cidade: "" },
+  telegram: { chat: "", nome: "" },
+  mpConta: null,
 };

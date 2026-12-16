@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Patty Sonhos Moda</title>
-<meta name="claude:search" content="Site vitrine de uma loja de pijamas com coleções baby doll, feminino, masculino e kids. A pessoa escolhe pijamas com preço e tamanho, finaliza a compra com entrega ou retirada, paga no Pix ou cartão em modo demonstração e acompanha o status do pedido. Inclui painel da loja para gerenciar pedidos, preços, estoque por tamanho e frete. Visual rosa suave inspirado em hortênsias, com banners de desconto e conforto. Também chamado de catálogo online, loja de moda noite ou landing page de pijamas.">
+<meta name="claude:search" content="Site vitrine de uma loja de pijamas com coleções baby doll, feminino, masculino e kids. A pessoa escolhe pijamas com preço e tamanho, finaliza a compra com entrega ou retirada, paga no Pix ou cartão e acompanha o status do pedido. Inclui painel da loja para gerenciar pedidos, preços, estoque por tamanho e frete. Visual rosa suave inspirado em hortênsias, com banners de desconto e conforto. Também chamado de catálogo online, loja de moda noite ou landing page de pijamas.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -314,6 +314,66 @@ dialog#lb::backdrop{background:#1c1018ee}
 .foot .bottom{border-top:1px solid #ffffff26;padding-block:16px;font-size:14px;color:#e6c9d8;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:860px){.foot .cols{grid-template-columns:1fr 1fr}.foot .cols>div:first-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.slides{scroll-behavior:auto}.cats img{transition:none}}
+
+/* ---------- painel completo / pagamentos ---------- */
+.sheet .switch{display:flex;margin:12px 0 0}
+.sheet select,.adm select{width:100%;font:16px Nunito,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--rose);background:var(--card);color:var(--ink)}
+.go.stack{display:grid;gap:8px}
+.btn.wa{background:#1f9e55}
+.btn.danger{background:transparent;color:#b3261e;box-shadow:inset 0 0 0 2px #b3261e}
+.paybox .qr{width:220px;height:auto;aspect-ratio:1}
+.paybox .qr svg{display:block;width:100%;height:auto}
+.howto{text-align:left;margin:10px 0;padding-left:22px;display:grid;gap:6px;line-height:1.45}
+.howto li{padding-left:2px}
+.paybox .btn#pix-copy,.paybox [id$=-copy]{width:100%}
+.paybox .code input{text-overflow:ellipsis}
+.paywait{background:var(--soft);border-radius:18px;padding:14px 16px;margin:14px 0}
+.paywait>b{display:block;font-size:18px}.paywait>small{color:var(--mute)}
+.paywait .paybox .qr{width:180px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pink);margin-right:6px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.alert{background:#fff4c2;color:#4a3800;border-radius:16px;padding:14px 16px;margin:0 0 14px;line-height:1.5}
+.alert>b:first-child{display:block;font-size:16px;margin-bottom:4px}
+.alert.ok{background:#dff5e6;color:#14532d}
+.alert .btn{display:flex;margin-top:10px}
+.ptools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ptools input{flex:1 1 200px;width:auto}
+.pact{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+@media(max-width:600px){.pact{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}}
+.pphotos{display:flex;flex-wrap:wrap;gap:10px}
+.pphotos figure{position:relative;margin:0;width:96px;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--soft)}
+.pphotos figure img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pphotos figure button{position:absolute;top:6px;width:30px;height:30px;border-radius:50%;border:0;background:#fffe;color:var(--deep);font:800 16px/1 Nunito,sans-serif;cursor:pointer}
+.pphotos figure [data-main]{left:6px}.pphotos figure .rm{right:6px}
+.pphotos .main{position:absolute;left:6px;bottom:6px;background:var(--pink);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px}
+.sheet .addph{margin:0;width:96px;aspect-ratio:3/4;border-radius:14px;border:2px dashed var(--pink);display:grid;place-items:center;cursor:pointer;color:var(--pink);text-align:center}
+.addph input{position:absolute;opacity:0;width:1px;height:1px}
+.addph span{font-size:34px;font-weight:800;line-height:1}.addph small{display:block;font-size:12px}
+.addph:focus-within{outline:3px solid var(--pink);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chips button{min-height:36px;padding:0 12px;border-radius:999px;border:2px solid var(--rose);background:var(--card);color:var(--ink);font:700 13px Nunito,sans-serif;cursor:pointer}
+.pform .help{color:var(--mute);font-size:14px;margin:4px 0 0}
+.clist{display:grid;gap:10px}
+.ccard{display:flex;justify-content:space-between;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px 16px}
+.ccard .code{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:24px;letter-spacing:.5px}
+.ccard span{display:block}.ccard small{color:var(--mute)}
+.ccard.off{opacity:.6}
+.paystat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.paystat div{background:var(--card);border-radius:16px;padding:12px 14px;border-left:6px solid var(--rose)}
+.paystat .ok{border-color:#1f9e55}.paystat .warn{border-color:#e0a400}
+.paystat small{display:block;color:var(--mute);font-weight:700}
+@media(max-width:700px){.paystat{grid-template-columns:1fr}}
+.pcard{background:var(--card);border-radius:20px;padding:18px 20px;margin-bottom:14px;max-width:860px}
+.pcard h3{font-family:Nunito,sans-serif;font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pcard h3 em{font-style:normal;font-size:13px;background:var(--soft);color:var(--pink);border-radius:999px;padding:3px 10px}
+.pcard h3 .n{width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:16px}
+.pcard p{line-height:1.5;margin:8px 0}
+.pcard label{display:block;font-weight:800;margin:12px 0 6px}
+.pcard .switch{display:flex}
+.pcard .opts label{margin:0}
+.pcard code{background:var(--soft);padding:1px 6px;border-radius:6px}
+.linkbtn{all:unset;color:var(--pink);font-weight:800;text-decoration:underline;cursor:pointer}
+.testpix{background:var(--soft);border-radius:16px;padding:14px;margin-top:14px;max-width:420px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.item img{transition:none}.bump{animation:none}}
 
 /* ---------- loja completa ---------- */
@@ -434,16 +494,17 @@ body[data-view=admin] .bar, body[data-view=admin] .fab{display:none!important}
 .stbtns button[aria-pressed=true]{border-color:var(--deep);background:var(--deep);color:#fff}
 </style>
 
+<script>window.DEMO=1</script>
 </head>
 <body data-view="store">
-<div class="demo">Modo demonstração: pagamentos simulados e pedidos salvos só neste aparelho. <a href="#painel">Abrir painel da loja</a></div>
+<div class="demo" id="demo" hidden>Modo de teste: os pagamentos ainda são simulados.</div>
 <div class="topbar" aria-label="Avisos"><span>Frete grátis acima de R$ 200</span><span>10% OFF na primeira compra: BEMVINDA10</span><span>Pague no Pix ou cartão</span></div>
 <header>
   <div class="wrap">
     <div class="top">
       <a class="brand" href="#inicio"><img src="img/logo.png" alt="Logo Patty Sonhos Moda"><span><b>Patty Sonhos</b><small>Moda · pijamas &amp; moda noite</small></span></a>
       <form class="search" id="search" role="search"><input id="q" type="search" placeholder="O que você procura? Ex.: ursinho, floral" aria-label="Buscar pijamas" autocomplete="off"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></form>
-      <a class="bagbtn alt-link" href="#acompanhar" aria-label="Acompanhar meu pedido" style="background:var(--soft);color:var(--ink);text-decoration:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="lbl">Meu pedido</span></a>
+      <a class="bagbtn alt-link" href="#acompanhar" style="background:var(--soft);color:var(--ink)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="lbl">Meu pedido</span></a>
       <button class="bagbtn open-cart" aria-label="Abrir sacola"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="lbl">Sacola</span><i class="count"></i></button>
     </div>
     <nav class="menu" aria-label="Categorias">
@@ -520,7 +581,6 @@ body[data-view=admin] .bar, body[data-view=admin] .fab{display:none!important}
 
 <section class="band alt-bg" id="babydoll"><div class="wrap">
   <div class="cat-head"><div><h2>Baby doll</h2><p>Alcinha, shortinho e estampas delicadas para as noites quentes.</p></div><div class="shelf-ctl"><span class="n" data-count="bd"></span><button class="sh-prev" aria-label="Voltar">‹</button><button class="sh-next" aria-label="Avançar">›</button><button class="sh-all" aria-expanded="false">Ver todos</button></div></div>
-  <p class="note-ex">Preços de exemplo: a loja ajusta tudo no painel.</p>
   <div class="grid shelf" data-cat="bd"></div>
 </div></section>
 
@@ -637,6 +697,7 @@ body[data-view=admin] .bar, body[data-view=admin] .fab{display:none!important}
         <label><input type="radio" name="pay" value="dinheiro"><span>Na entrega<small>Dinheiro ou maquininha</small></span></label>
       </div>
       <p class="ferr" data-for="pay"></p>
+      <div id="email-box" hidden><label for="c-email">E-mail para o comprovante do Pix</label><input id="c-email" type="email" autocomplete="email" placeholder="voce@email.com"><p class="ferr" data-for="email"></p></div>
     </fieldset>
     <fieldset><legend>4. Cupom e observações <span class="opt">(opcional)</span></legend>
       <div class="row2"><input id="c-cupom" placeholder="Cupom de desconto" autocapitalize="characters"><button type="button" class="btn alt" id="cupom-ok">Aplicar</button></div>
@@ -653,6 +714,11 @@ body[data-view=admin] .bar, body[data-view=admin] .fab{display:none!important}
   <div id="pay-out" class="paybox"></div>
 </dialog>
 
+<dialog class="sheet" id="edlg" aria-labelledby="ed-t" style="width:min(94vw,620px)">
+  <button class="x" data-close aria-label="Fechar">×</button>
+  <div id="ed-out"></div>
+</dialog>
+
 <dialog class="sheet" id="odlg" aria-labelledby="od-t" style="width:min(94vw,640px)">
   <button class="x" data-close aria-label="Fechar">×</button>
   <div id="od-out"></div>
@@ -667,8 +733,8 @@ body[data-view=admin] .bar, body[data-view=admin] .fab{display:none!important}
 <script>
 {
 /* ---- faixa de avisos (celular: um por vez) ---- */
-const tb=[...document.querySelectorAll(".topbar span")]; let ti=0;
-if(tb.length){tb[0].classList.add("on");setInterval(()=>{tb[ti].classList.remove("on");ti=(ti+1)%tb.length;tb[ti].classList.add("on")},3500)}
+let ti=0;
+setInterval(()=>{const tb=[...document.querySelectorAll(".topbar span")];if(tb.length<2)return;tb.forEach(x=>x.classList.remove("on"));ti=(ti+1)%tb.length;tb[ti].classList.add("on")},3500);
 
 /* ---- carrossel de banners ---- */
 const sl=document.getElementById("slides"), slides=[...sl.children], dots=document.getElementById("dots");
@@ -717,102 +783,67 @@ const mo=new MutationObserver(()=>{if(!box.hidden)search(false);fit()});document
 addEventListener("resize",fit);setTimeout(fit,300);
 }
 </script>
+<script src="js/qr.js"></script>
 <script>
 {
-/* ============ Catálogo base (fotos e nomes) ============ */
-const C = {
-  bd:["Poá preto","Ursinhos marinho","Florzinha verde-água","Floral rosé","Florzinha coral"],
-  fem:["Estampado pink","Turquesa estampado","Azul royal","Lilás estampado","Donuts rosé","Camisola ursinhos","Lilás liso","Americano verde","Camisola lavanda","Camisola floral azul","Americano verde-água","Ursinhos rosé","Nuvens azul","Terracota"],
-  masc:["Longo marrom","Curto azul com botões","Marinho com calça estampada","Longo bordô","Curto azul royal","Azul-claro gola V"],
-  kids:["Ursinho listrado rosa","Ursinho listrado (babadinho)","Vaquinha"]
-};
-const CATN = {bd:"Baby doll",fem:"Feminino",masc:"Masculino",kids:"Kids",dest:"Destaque"};
-const FEAT = [
-  {id:"cer",t:"Cerejinhas",d:"Blusinha e short marinho com cerejas vermelhas.",imgs:["cer-1","cer-2","cer-3","cer-tec"]},
-  {id:"urso",t:"Ursinhos menta",d:"Conjunto verde-menta com ursinhos e corações.",imgs:["urso-1","urso-tec"]}
-];
-const ADULT=["P","M","G","GG"], KIDS=["2","4","6","8","10","12"];
-const BASEPRICE={bd:59.9,fem:69.9,masc:79.9,kids:49.9,dest:74.9};
-const PRICEX={"fem-6":64.9,"fem-9":64.9,"fem-10":64.9,"masc-1":99.9,"masc-3":99.9,"masc-4":99.9,"masc-6":99.9};
-const COUPONS={BEMVINDA10:0.10};
-
-const STATUS=[
-  {k:"recebido",l:"Pedido recebido"},{k:"pago",l:"Pagamento aprovado"},{k:"separando",l:"Em separação"},
-  {k:"enviado",l:"Saiu para entrega"},{k:"entregue",l:"Entregue"}];
-const stLabel=(o,k)=>k==="enviado"&&o.ship.tipo==="retirada"?"Pronto para retirada":k==="entregue"&&o.ship.tipo==="retirada"?"Retirado":k==="pago"&&o.pay==="dinheiro"?"Pagamento na entrega":k==="cancelado"?"Cancelado":(STATUS.find(s=>s.k===k)||{}).l;
-
 /* ============ Utilidades ============ */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const brl=v=>(+v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const digits=s=>String(s||"").replace(/\D/g,"");
 const fmtDate=t=>new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-const toast=msg=>{const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2400)};
+const fmtDay=d=>d?d.split("-").reverse().join("/"):"";
+const toast=msg=>{const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2800)};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SS={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}};
 const bag='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
 const waIcon='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg>';
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const copyTxt=async(txt,input)=>{try{await navigator.clipboard.writeText(txt);toast("Código copiado ✓ Agora cole no app do banco.")}catch(e){if(input){input.focus();input.select();toast("Selecione e copie o código")}}};
 
-/* ============ "Banco de dados" da demonstração ============
-   Na versão real, estas funções chamam o servidor da loja. */
-const DBKEY="psm-loja-v1";
-function seed(){
-  const now=Date.now(), h=3600e3;
-  const mk=(num,ago,nome,tel,items,pay,ship,status,extra={})=>{
-    const it=items.map(([id,s,q])=>({id,s,q,name:prod0(id).name,price:prod0(id).price}));
-    const sub=it.reduce((a,l)=>a+l.price*l.q,0), fr=ship.tipo==="entrega"?12:0;
-    const hist=[];let t=now-ago*h;for(const s of STATUS){hist.push({s:s.k,t});t+=h*.7;if(s.k===status)break}
-    return {num,created:now-ago*h,items:it,sub,desc:0,frete:fr,total:sub+fr,cliente:{nome,tel},pay,ship,obs:"",status,hist,rastreio:"",exemplo:true,...extra};
-  };
-  return {seq:1004,settings:{whatsapp:"",instagram:"pattysonhosmoda",frete:12,freteGratis:200,retirada:"Combinamos o endereço e o horário da retirada pelo WhatsApp.",pix:"",senha:"patty123"},prod:{},
-    orders:[
-      mk(1001,50,"Carla Mendes (exemplo)","11955550101",[["bd-2","M",2]],"pix",{tipo:"entrega",end:"Rua das Hortênsias, 120 – Jardim Flores – São Paulo – CEP 01000-000"},"entregue"),
-      mk(1002,20,"Juliana Rocha (exemplo)","11955550102",[["fem-5","G",1],["kids-3","6",1]],"cartao",{tipo:"retirada"},"enviado"),
-      mk(1003,3,"Marcos Lima (exemplo)","11955550103",[["masc-1","GG",1]],"pix",{tipo:"entrega",end:"Av. Central, 45, apto 32 – Centro – São Paulo – CEP 01000-100"},"pago"),
-      mk(1004,1,"Beatriz Alves (exemplo)","11955550104",[["fem-13","M",1],["bd-1","P",1]],"dinheiro",{tipo:"entrega",end:"Rua Lilás, 8 – Vila Nova – São Paulo – CEP 01000-200"},"recebido")
-    ]};
+async function api(path,opt={}){
+  const h={"content-type":"application/json"}; const tk=SS.get("psm-tk"); if(tk&&path.startsWith("/api/admin")) h.authorization="Bearer "+tk;
+  const init={method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined};
+  const r=window.LOCAL_API?await window.LOCAL_API(path,init):await fetch(path,init);
+  const d=await r.json().catch(()=>({error:"Sem resposta do servidor."}));
+  if(r.status===401&&path.startsWith("/api/admin/")&&path!=="/api/admin/login"){SS.set("psm-tk",null);admin.on=false;renderAdmin()}
+  if(!r.ok) throw new Error(d.error||"Erro "+r.status);
+  return d;
 }
-function prod0(id){ // produto com preço padrão (usado no seed)
-  const cat=id.split("-")[0]; const f=FEAT.find(x=>x.id===id);
-  const name=f?f.t:C[cat][+id.split("-")[1]-1];
-  return {id,name,price:PRICEX[id]??BASEPRICE[f?"dest":cat]};
-}
-let DB=LS.get(DBKEY,null)||seed();
-const saveDB=()=>LS.set(DBKEY,DB);
-const S=()=>DB.settings;
 
-/* ============ Produtos ============ */
-const P={}; const all=[];
-for(const [k,names] of Object.entries(C)) names.forEach((n,i)=>{const id=`${k}-${i+1}`;P[id]={id,name:n,cat:k,img:`img/${id}.webp`}});
-FEAT.forEach(f=>P[f.id]={id:f.id,name:f.t,cat:"dest",img:`img/${f.imgs[0]}.webp`,feat:f});
-const sizesOf=p=>p.cat==="kids"?KIDS:ADULT;
-const conf=id=>{const d=DB.prod[id]||{};const p=P[id];return {price:d.price??PRICEX[id]??BASEPRICE[p.cat],active:d.active??true,off:d.off||[]}};
-const priceOf=id=>conf(id).price;
+const STATUS=["recebido","pago","separando","enviado","entregue"];
+const LBL={recebido:"Pedido recebido",pago:"Pagamento aprovado",separando:"Em separação",enviado:"Saiu para entrega",entregue:"Entregue",cancelado:"Cancelado"};
+const stLabel=(o,k)=>k==="enviado"&&o.ship.tipo==="retirada"?"Pronto para retirada":k==="entregue"&&o.ship.tipo==="retirada"?"Retirado":k==="pago"&&o.pay==="dinheiro"?"Pagamento na entrega":k==="recebido"&&o.pay!=="dinheiro"&&o.status==="recebido"?"Aguardando pagamento":LBL[k];
+const payName=o=>({pix:"Pix",cartao:"Cartão",dinheiro:o.ship.tipo==="retirada"?"Na retirada":"Na entrega"})[o.pay];
+const PHOTO={bd:[800,1000],fem:[720,1200],masc:[720,1200],kids:[900,1200],dest:[800,1000]};
 
+/* ============ Estado ============ */
+let CAT={products:[],cats:{},settings:{pagamentos:{}},modo:"teste"}, P={}, all=[];
+const S=()=>CAT.settings;
+const PG=()=>S().pagamentos||{};
+
+/* ============ Loja ============ */
 function renderStore(){
   all.length=0;
-  for(const k of Object.keys(C)){
-    const ids=Object.keys(P).filter(id=>P[id].cat===k&&conf(id).active);
-    document.querySelector(`[data-count="${k}"]`).textContent=ids.length+" modelos";
-    document.querySelector(`[data-cat="${k}"]`).innerHTML=ids.map(id=>{
-      const p=P[id], c=conf(id), idx=all.push({src:p.img,alt:p.name})-1, soldout=c.off.length>=sizesOf(p).length;
-      const inCart=cart.some(l=>l.id===id);
-      return `<figure class="item"><button class="zoom" data-i="${idx}" aria-label="Ampliar ${esc(p.name)}"><img src="${p.img}" alt="Pijama ${esc(p.name)}" loading="lazy"></button>
-      <figcaption><b>${esc(p.name)}</b><span class="price">${brl(c.price)}</span>${soldout?'<span class="soldout">Esgotado</span>':`<button class="add${inCart?" ok":""}" data-add="${id}" aria-label="Adicionar ${esc(p.name)} à sacola">${bag}${inCart?"Na sacola ✓":"Adicionar"}</button>`}</figcaption></figure>`;
+  for(const k of ["bd","fem","masc","kids"]){
+    const ps=CAT.products.filter(p=>p.cat===k&&p.active);
+    document.querySelector(`[data-count="${k}"]`).textContent=ps.length+(ps.length===1?" modelo":" modelos");
+    document.querySelector(`[data-cat="${k}"]`).innerHTML=ps.map(p=>{
+      const idx=all.push({src:p.img,alt:p.name})-1, soldout=p.off.length>=p.sizes.length, inCart=cart.some(l=>l.id===p.id);
+      return `<figure class="item"><button class="zoom" data-i="${idx}" aria-label="Ampliar ${esc(p.name)}"><img src="${esc(p.img)}" alt="Pijama ${esc(p.name)}" loading="lazy"></button>
+      <figcaption><b>${esc(p.name)}</b><span class="price">${brl(p.price)}</span>${soldout?'<span class="soldout">Esgotado</span>':`<button class="add${inCart?" ok":""}" data-add="${esc(p.id)}" aria-label="Adicionar ${esc(p.name)} à sacola">${bag}${inCart?"Na sacola ✓":"Adicionar"}</button>`}</figcaption></figure>`;
     }).join("");
   }
-  $("feat").innerHTML=FEAT.filter(f=>conf(f.id).active).map(f=>`<article class="look">
-    <button class="stage" aria-label="Ampliar ${esc(f.t)}"><img src="img/${f.imgs[0]}.webp" alt="${esc(f.t)}"></button>
-    <div class="thumbs">${f.imgs.map((s,i)=>`<button data-s="${s}" aria-pressed="${i==0}" aria-label="Foto ${i+1}"><img src="img/${s}.webp" alt=""></button>`).join("")}</div>
-    <div class="row"><div><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><span class="price">${brl(priceOf(f.id))}</span></div><button class="btn" data-add="${f.id}">${bag}Adicionar à sacola</button></div>
+  $("feat").innerHTML=CAT.products.filter(p=>p.cat==="dest"&&p.active).map(f=>`<article class="look">
+    <button class="stage" aria-label="Ampliar ${esc(f.name)}"><img src="${esc(f.imgs[0])}" alt="${esc(f.name)}"></button>
+    ${f.imgs.length>1?`<div class="thumbs">${f.imgs.map((s,i)=>`<button data-s="${esc(s)}" aria-pressed="${i==0}" aria-label="Foto ${i+1}"><img src="${esc(s)}" alt=""></button>`).join("")}</div>`:""}
+    <div class="row"><div><h3>${esc(f.name)}</h3><p>${esc(f.desc)}</p><span class="price">${brl(f.price)}</span></div>${f.off.length>=f.sizes.length?'<span class="soldout">Esgotado</span>':`<button class="btn" data-add="${esc(f.id)}">${bag}Adicionar à sacola</button>`}</div>
   </article>`).join("");
 }
 $("feat").addEventListener("click",e=>{
   const t=e.target.closest(".thumbs button"), card=e.target.closest(".look"); if(!card) return;
-  if(t){card.querySelector(".stage img").src=`img/${t.dataset.s}.webp`;card.querySelectorAll(".thumbs button").forEach(b=>b.setAttribute("aria-pressed",b===t));return}
+  if(t){card.querySelector(".stage img").src=t.dataset.s;card.querySelectorAll(".thumbs button").forEach(b=>b.setAttribute("aria-pressed",b===t));return}
   if(e.target.closest(".stage")) openLb(null,card.querySelector(".stage img"));
 });
-
-/* menu: categoria visível */
 const links=[...document.querySelectorAll(".menu a")];
 const spy=new IntersectionObserver(es=>{for(const e of es) if(e.isIntersecting){
   links.forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id));
@@ -822,36 +853,39 @@ links.forEach(a=>{const s=document.querySelector(a.hash); if(s) spy.observe(s)})
 
 /* ============ Sacola ============ */
 const CK="psm-cart-v1";
-let cart=LS.get(CK,[]).filter(l=>P[l.id]);
+let cart=LS.get(CK,[]);
 const saveCart=()=>LS.set(CK,cart);
-let coupon=null;
+let coupon=null; // {code,tipo,valor,min,texto}
 function totals(ship){
-  const sub=cart.reduce((a,l)=>a+priceOf(l.id)*l.q,0);
-  const desc=coupon?Math.round(sub*COUPONS[coupon]*100)/100:0;
-  const fr=ship==="entrega"?((sub-desc)>=S().freteGratis&&S().freteGratis>0?0:S().frete):0;
-  return {sub,desc,frete:fr,total:sub-desc+fr};
+  const sub=cart.reduce((a,l)=>a+(P[l.id]?.price||0)*l.q,0);
+  const ok=coupon&&!(coupon.min&&sub<coupon.min);
+  const desc=!ok?0:coupon.tipo==="pct"?Math.round(sub*coupon.valor)/100:coupon.tipo==="valor"?Math.min(coupon.valor,sub):0;
+  const gratis=(ok&&coupon.tipo==="frete")||(S().freteGratis>0&&sub-desc>=S().freteGratis);
+  const fr=ship==="entrega"?(gratis?0:+S().frete||0):0;
+  return {sub,desc,frete:fr,total:Math.round((sub-desc+fr)*100)/100,cupomOk:ok};
 }
-const sumHTML=(t,ship,cup=coupon)=>`<div class="sum"><div><span>Subtotal</span><span>${brl(t.sub)}</span></div>
+const sumHTML=(t,ship,cup)=>`<div class="sum"><div><span>Subtotal</span><span>${brl(t.sub)}</span></div>
   ${t.desc?`<div><span>Cupom ${esc(cup||"")}</span><span>− ${brl(t.desc)}</span></div>`:""}
   ${ship?`<div><span>Frete</span><span>${ship==="entrega"?(t.frete?brl(t.frete):"Grátis"):"Retirada grátis"}</span></div>`:""}
   <div class="tot"><span>Total</span><span>${brl(t.total)}</span></div></div>`;
 function renderCart(bump){
+  cart=cart.filter(l=>P[l.id]&&P[l.id].active&&!P[l.id].off.includes(l.s));
   const n=cart.reduce((s,l)=>s+l.q,0), t=totals();
   document.querySelectorAll(".count").forEach(c=>{c.textContent=n||"";if(bump){c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}});
   $("fab").hidden=!n; $("bar").hidden=!n; document.body.classList.toggle("has-bar",!!n);
   $("bar-n").textContent=n+(n===1?" peça":" peças"); $("bar-t").textContent=brl(t.sub);
-  $("lines").innerHTML=cart.length?cart.map((l,i)=>{const p=P[l.id];return `<li><img src="${p.img}" alt=""><div><b>${esc(p.name)}</b><small>${esc(CATN[p.cat])} · Tamanho ${esc(l.s)} · <span class="lp">${brl(priceOf(l.id)*l.q)}</span></small>
+  $("lines").innerHTML=cart.length?cart.map((l,i)=>{const p=P[l.id];return `<li><img src="${esc(p.img)}" alt=""><div><b>${esc(p.name)}</b><small>${esc(CAT.cats[p.cat])} · Tamanho ${esc(l.s)} · <span class="lp">${brl(p.price*l.q)}</span></small>
     <div class="ctl"><div class="qty"><button data-dq="${i}" data-d="-1" aria-label="Menos">−</button><span>${l.q}</span><button data-dq="${i}" data-d="1" aria-label="Mais">+</button></div><button class="rm" data-rm="${i}">Remover</button></div></div></li>`}).join("")
     :`<li class="empty" style="display:block;border:0">Sua sacola está vazia.<br>Toque em “Adicionar” num pijama para começar.</li>`;
-  $("cart-sum").innerHTML=cart.length?sumHTML(t)+`<p class="note">Frete ${S().freteGratis>0?`grátis acima de ${brl(S().freteGratis)}`:"calculado no próximo passo"}.</p>`:"";
+  $("cart-sum").innerHTML=cart.length?sumHTML(t,null,coupon?.code)+(S().freteGratis>0?`<p class="note">Frete grátis acima de ${brl(S().freteGratis)}.</p>`:""):"";
   $("cart-go").hidden=!cart.length;
 }
 let pick={};
 function openPick(id){
-  const p=P[id], c=conf(id); pick={id,s:null,q:1};
-  $("pick-img").src=p.img; $("pick-name").textContent=p.name; $("pick-cat").textContent=CATN[p.cat]; $("pick-price").textContent=brl(c.price);
+  const p=P[id]; pick={id,s:null,q:1};
+  $("pick-img").src=p.img; $("pick-name").textContent=p.name; $("pick-cat").textContent=CAT.cats[p.cat]; $("pick-price").textContent=brl(p.price);
   $("q-val").textContent=1; $("pick-err").textContent="";
-  $("pick-sizes").innerHTML=sizesOf(p).map(s=>`<button data-size="${esc(s)}" aria-pressed="false" ${c.off.includes(s)?"disabled title='Esgotado'":""}>${esc(s)}</button>`).join("");
+  $("pick-sizes").innerHTML=p.sizes.map(s=>`<button data-size="${esc(s)}" aria-pressed="false" ${p.off.includes(s)?"disabled title='Esgotado'":""}>${esc(s)}</button>`).join("");
   $("pick").showModal();
 }
 $("pick-sizes").addEventListener("click",e=>{const b=e.target.closest("[data-size]");if(!b||b.disabled)return;pick.s=b.dataset.size;$("pick-err").textContent="";
@@ -861,7 +895,7 @@ $("q-plus").onclick=()=>{pick.q=Math.min(20,pick.q+1);$("q-val").textContent=pic
 $("pick-add").onclick=()=>{
   if(!pick.s){$("pick-err").textContent="Escolha um tamanho.";return}
   const ex=cart.find(l=>l.id===pick.id&&l.s===pick.s);
-  if(ex) ex.q+=pick.q; else cart.push({id:pick.id,s:pick.s,q:pick.q});
+  if(ex) ex.q=Math.min(20,ex.q+pick.q); else cart.push({id:pick.id,s:pick.s,q:pick.q});
   saveCart(); renderCart(true); $("pick").close(); toast("Adicionado à sacola ✓");
   document.querySelectorAll(`.add[data-add="${pick.id}"]`).forEach(b=>{b.classList.add("ok");b.lastChild.textContent="Na sacola ✓"});
 };
@@ -869,226 +903,465 @@ $("pick-add").onclick=()=>{
 /* ============ Checkout ============ */
 const val=id=>$(id).value.trim();
 const radio=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value||"";
-const FIELDS=["c-name","c-tel","a-cep","a-num","a-rua","a-comp","a-bairro","a-cidade"];
+const FIELDS=["c-name","c-tel","c-email","a-cep","a-num","a-rua","a-comp","a-bairro","a-cidade"];
 const saved=LS.get("psm-dados",{}); FIELDS.forEach(id=>{if(saved[id])$(id).value=saved[id]});
 if(saved.ship){const r=document.querySelector(`input[name=ship][value="${saved.ship}"]`);if(r)r.checked=true}
+const needEmail=()=>radio("pay")==="pix"&&PG().pix==="mp";
 function syncCo(){
-  const ship=radio("ship"), pay=$("pay");
-  $("addr").hidden=ship!=="entrega"; $("pickup-hint").hidden=ship!=="retirada"; $("pickup-hint").textContent=S().retirada;
+  const ship=radio("ship");
+  $("addr").hidden=ship!=="entrega"; $("pickup-hint").hidden=ship!=="retirada"; $("pickup-hint").textContent=S().retirada||"";
+  $("frete-lbl").textContent=(+S().frete?brl(S().frete):"Grátis")+(S().freteGratis>0?` · grátis acima de ${brl(S().freteGratis)}`:"");
+  const lab=v=>document.querySelector(`#pay input[value=${v}]`).closest("label");
+  const din=lab("dinheiro"), card=lab("cartao");
+  din.hidden=!S().aceitaNaEntrega; din.querySelector("span").firstChild.textContent=ship==="retirada"?"Na retirada":"Na entrega";
+  card.hidden=!PG().cartao;
+  for(const l of [din,card]) if(l.hidden&&l.querySelector("input").checked) l.querySelector("input").checked=false;
+  lab("pix").querySelector("small").textContent=PG().pix==="chave"?"QR Code ou copia e cola":"Aprovação na hora";
+  $("pay").classList.toggle("three",!din.hidden&&!card.hidden);
+  const pay=radio("pay");
+  $("email-box").hidden=!needEmail();
   const t=totals(ship);
-  $("frete-lbl").textContent=t.frete||ship!=="entrega"?(S().frete?brl(S().frete):"Grátis")+(S().freteGratis>0?` · grátis acima de ${brl(S().freteGratis)}`:""):"Grátis";
-  pay.querySelector("input[value=dinheiro]+span").firstChild.textContent=ship==="retirada"?"Na retirada":"Na entrega";
-  $("co-sum").innerHTML=sumHTML(t,ship||null);
-  $("place").textContent=radio("pay")==="dinheiro"?"Confirmar pedido":"Ir para o pagamento · "+brl(t.total);
+  const cp=document.querySelector('[data-for="cupom"]');
+  if(coupon&&!t.cupomOk) cp.textContent=`O cupom ${coupon.code} vale para compras a partir de ${brl(coupon.min)}.`;
+  $("co-sum").innerHTML=sumHTML(t,ship||null,coupon?.code);
+  $("place").textContent=pay==="dinheiro"?"Confirmar pedido · "+brl(t.total):pay==="cartao"?"Pagar com cartão · "+brl(t.total):"Ir para o pagamento · "+brl(t.total);
 }
 $("co-form").addEventListener("input",e=>{e.target.classList.remove("bad");syncCo()});
 $("co-form").addEventListener("change",syncCo);
 $("a-cep").addEventListener("input",e=>{const v=digits(e.target.value).slice(0,8);e.target.value=v.length>5?v.slice(0,5)+"-"+v.slice(5):v});
 $("c-tel").addEventListener("input",e=>{const v=digits(e.target.value).slice(0,11);e.target.value=v.length>6?`(${v.slice(0,2)}) ${v.slice(2,v.length-4)}-${v.slice(-4)}`:v.length>2?`(${v.slice(0,2)}) ${v.slice(2)}`:v});
-$("cupom-ok").onclick=()=>{const c=val("c-cupom").toUpperCase(); const p=document.querySelector('[data-for="cupom"]');
-  if(COUPONS[c]){coupon=c;p.textContent="";toast("Cupom aplicado ✓")}else{coupon=null;p.textContent=c?"Cupom inválido.":""} syncCo()};
+$("cupom-ok").onclick=async()=>{const c=val("c-cupom"); const p=document.querySelector('[data-for="cupom"]'); p.textContent=""; if(!c){coupon=null;syncCo();return}
+  try{const r=await api("/api/cupom",{method:"POST",body:{code:c}}); if(r.ok){coupon=r;toast(`Cupom aplicado: ${r.texto} ✓`)}else{coupon=null;p.textContent=r.msg||"Cupom inválido."}}catch(e){p.textContent=e.message}
+  syncCo()};
 $("to-checkout").onclick=()=>{$("cart").close();syncCo();$("checkout").showModal()};
 function check(){
-  const err={}, ship=radio("ship");
+  const err={}, ship=radio("ship"), pay=radio("pay");
   if(!val("c-name")) err.name="Digite seu nome.";
   if(digits(val("c-tel")).length<10) err.tel="Digite um WhatsApp com DDD.";
+  if(needEmail()&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("c-email"))) err.email="Digite um e-mail válido para o Pix.";
   if(!ship) err.ship="Escolha entrega ou retirada.";
   if(ship==="entrega"){const miss=[["a-rua","rua"],["a-num","número"],["a-bairro","bairro"],["a-cidade","cidade"]].filter(([id])=>!val(id));
     miss.forEach(([id])=>$(id).classList.add("bad")); if(miss.length) err.addr="Preencha: "+miss.map(m=>m[1]).join(", ")+"."}
-  if(!radio("pay")) err.pay="Escolha a forma de pagamento.";
-  $("c-name").classList.toggle("bad",!!err.name); $("c-tel").classList.toggle("bad",!!err.tel);
+  if(!pay) err.pay="Escolha a forma de pagamento.";
+  $("c-name").classList.toggle("bad",!!err.name); $("c-tel").classList.toggle("bad",!!err.tel); $("c-email").classList.toggle("bad",!!err.email);
   document.querySelectorAll("#co-form .ferr:not([data-for=cupom])").forEach(p=>p.textContent=err[p.dataset.for]||"");
   const f=document.querySelector("#co-form .ferr:not(:empty)"); if(f) f.closest("fieldset").scrollIntoView({behavior:"smooth",block:"center"});
   return !Object.keys(err).length;
 }
-$("co-form").addEventListener("submit",e=>{
-  e.preventDefault(); if(!cart.length) return; if(!check()){toast("Faltam alguns dados");return}
+$("co-form").addEventListener("submit",async e=>{
+  e.preventDefault(); if(!cart.length||!check()){toast("Faltam alguns dados");return}
   const sv={};FIELDS.forEach(id=>sv[id]=val(id));sv.ship=radio("ship");LS.set("psm-dados",sv);
-  const ship=radio("ship"), pay=radio("pay"), t=totals(ship);
-  const end=ship==="entrega"?`${val("a-rua")}, ${val("a-num")}${val("a-comp")?" – "+val("a-comp"):""} – ${val("a-bairro")} – ${val("a-cidade")}${val("a-cep")?" – CEP "+val("a-cep"):""}`:"";
-  const o={num:++DB.seq,created:Date.now(),items:cart.map(l=>({id:l.id,s:l.s,q:l.q,name:P[l.id].name,price:priceOf(l.id)})),
-    sub:t.sub,desc:t.desc,cupom:coupon,frete:t.frete,total:t.total,cliente:{nome:val("c-name"),tel:digits(val("c-tel"))},
-    pay,ship:{tipo:ship,end},obs:val("c-obs"),status:"recebido",hist:[{s:"recebido",t:Date.now()}],rastreio:""};
-  DB.orders.unshift(o); saveDB();
-  LS.set("psm-meus",[o.num,...LS.get("psm-meus",[])].slice(0,10));
-  cart=[]; coupon=null; saveCart(); renderCart(); renderStore(); $("checkout").close();
-  if(pay==="dinheiro"){ showDone(o); } else openPay(o);
+  const btn=$("place"); btn.disabled=true; const old=btn.textContent; btn.textContent="Enviando pedido…";
+  try{
+    const r=await api("/api/orders",{method:"POST",body:{nome:val("c-name"),tel:val("c-tel"),email:val("c-email"),ship:radio("ship"),pay:radio("pay"),
+      end:{cep:val("a-cep"),num:val("a-num"),rua:val("a-rua"),comp:val("a-comp"),bairro:val("a-bairro"),cidade:val("a-cidade")},obs:val("c-obs"),cupom:coupon?.code,items:cart}});
+    LS.set("psm-meus",[{num:r.num,t:r.tel4},...LS.get("psm-meus",[]).filter(x=>x.num!==r.num)].slice(0,10));
+    cart=[]; coupon=null; $("c-cupom").value=""; saveCart(); renderCart(); renderStore(); $("checkout").close();
+    handlePayment(r);
+  }catch(err){toast(err.message);await loadCatalog()}
+  finally{btn.disabled=false;btn.textContent=old}
 });
 
-/* ============ Pagamento (simulado) ============ */
-function fakeQR(seed){ // desenho ilustrativo, não é um QR real
-  let x=seed*9301+49297, r=()=>((x=(x*9301+49297)%233280)/233280);
-  const n=25, cells=[];
-  const fin=(a,b)=>(a<7&&b<7)||(a<7&&b>=n-7)||(a>=n-7&&b<7);
-  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
-    if(fin(i,j)){const ii=i>=n-7?i-(n-7):i, jj=j>=n-7?j-(n-7):j;const e=ii===0||ii===6||jj===0||jj===6||(ii>=2&&ii<=4&&jj>=2&&jj<=4);if(e)cells.push(`<rect x="${j}" y="${i}" width="1" height="1"/>`)}
-    else if(r()>.52) cells.push(`<rect x="${j}" y="${i}" width="1" height="1"/>`);
-  }
-  return `<svg viewBox="0 0 ${n} ${n}" fill="#1c1018" shape-rendering="crispEdges">${cells.join("")}</svg>`;
+/* ============ Pagamento ============ */
+let poll=null;
+const qrHTML=(code,b64)=>b64?`<img class="qr" src="data:image/png;base64,${esc(b64)}" alt="QR code do Pix">`:`<div class="qr">${QR.svg(code)}</div>`;
+function pixBox(code,{b64,id="pix"}={}){
+  return `${qrHTML(code,b64)}
+    <ol class="howto"><li>Abra o app do seu banco e escolha <b>Pix</b>.</li><li>Leia o QR Code <b>ou</b> toque em “Copiar código” e use <b>Pix copia e cola</b>.</li><li>Confira o valor e o nome da loja e confirme.</li></ol>
+    <div class="code"><input id="${id}-code" readonly value="${esc(code)}" aria-label="Pix copia e cola"></div>
+    <button class="btn" id="${id}-copy" type="button">Copiar código Pix</button>`;
 }
-function openPay(o){
-  const out=$("pay-out");
-  if(o.pay==="pix"){
-    const code=`00020126580014BR.GOV.BCB.PIX0136DEMO-PATTYSONHOS-${o.num}5204000053039865405${o.total.toFixed(2)}5802BR5915PATTY SONHOS6009SAO PAULO`;
-    out.innerHTML=`<h3 id="pay-t">Pague com Pix</h3><p class="meta">Pedido #${o.num}</p><div class="big">${brl(o.total)}</div>
-      <span class="tagdemo">QR de demonstração</span><div class="qr">${fakeQR(o.num)}</div>
-      <p>Abra o app do seu banco, escolha Pix e leia o QR ou use o código abaixo.</p>
-      <div class="code"><input id="pix-code" readonly value="${esc(code)}" aria-label="Pix copia e cola"><button class="btn alt" id="pix-copy" type="button">Copiar</button></div>
-      <p class="hint">Assim que o Pix cair, seu pedido é aprovado automaticamente.</p>
+async function handlePayment(r){
+  const p=r.payment, out=$("pay-out");
+  clearInterval(poll);
+  if(p.type==="dinheiro"){ goTrack(r.num,r.tel4,"Pedido enviado!"); return }
+  if(p.type==="cartao"&&p.url){ out.innerHTML=`<h3 id="pay-t">Indo para o pagamento…</h3><p>Você vai para a página segura do Mercado Pago.</p><p><a class="btn" href="${esc(p.url)}">Continuar</a></p>`; $("paydlg").showModal(); location.href=p.url; return }
+  if(p.type==="erro"){ out.innerHTML=`<h3 id="pay-t">Pedido #${r.num} recebido</h3><p>${esc(p.msg)}</p><a class="btn" target="_blank" rel="noopener" href="${lojaLink(`Olá! Fiz o pedido #${r.num} pelo site e quero concluir o pagamento.`)}">${waIcon}Falar com a loja</a>`; $("paydlg").showModal(); return }
+  if(p.type==="teste"){
+    out.innerHTML=`<h3 id="pay-t">Pagamento (modo de teste)</h3><p class="meta">Pedido #${r.num}</p><div class="big">${brl(r.total)}</div>
+      <p>${CAT.demo?"Esta é uma demonstração: nenhum dinheiro é cobrado.":"A loja ainda não ligou uma forma de pagamento (painel → Pagamentos)."} Use o botão abaixo para simular a aprovação.</p>
       <div class="go"><button class="btn" id="sim-pay">Simular pagamento aprovado</button></div>`;
-    $("pix-copy").onclick=async()=>{try{await navigator.clipboard.writeText(code);toast("Código copiado ✓")}catch(e){$("pix-code").select()}};
-  } else {
-    out.innerHTML=`<h3 id="pay-t">Pagar com cartão</h3><p class="meta">Pedido #${o.num}</p><div class="big">${brl(o.total)}</div>
-      <span class="tagdemo">Demonstração</span>
-      <p style="margin-top:14px">Na loja real, aqui você vai para a página segura do intermediador de pagamento (ex.: Mercado Pago) para digitar o cartão. Nenhum dado de cartão é digitado neste site.</p>
-      <div class="secure"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pagamento protegido</div>
-      <div class="go"><button class="btn" id="sim-pay">Simular pagamento aprovado</button></div>`;
+    $("sim-pay").onclick=async()=>{try{await api(`/api/orders/${r.num}/simular`,{method:"POST",body:{t:r.tel4}});$("paydlg").close();goTrack(r.num,r.tel4,"Pagamento aprovado!")}catch(e){toast(e.message)}};
+    $("paydlg").showModal(); return;
   }
-  $("sim-pay").onclick=()=>{setStatus(o.num,"pago");$("paydlg").close();showDone(DB.orders.find(x=>x.num===o.num))};
+  if(p.type==="pixchave"){
+    let o=null; try{o=await api(`/api/orders/${r.num}?t=${r.tel4}`)}catch(e){}
+    out.innerHTML=`<h3 id="pay-t">Pague com Pix</h3><p class="meta">Pedido #${r.num}</p><div class="big">${brl(r.total)}</div>
+      ${pixBox(p.qr)}
+      <p class="hint">Depois de pagar, envie o comprovante para a loja. Seu pedido é confirmado assim que a loja conferir o Pix.</p>
+      <div class="go stack"><a class="btn wa" target="_blank" rel="noopener" href="${lojaLink((o?orderText(o):`Pedido #${r.num}`)+"\n\nJá fiz o Pix. Segue o comprovante:")}">${waIcon}Já paguei · enviar comprovante</a>
+      <button class="btn alt" id="pix-later" type="button">Ver meu pedido</button></div>`;
+    $("pix-copy").onclick=()=>copyTxt(p.qr,$("pix-code"));
+    $("pix-later").onclick=()=>{$("paydlg").close();goTrack(r.num,r.tel4,"Pedido recebido! Aguardando o Pix.")};
+    $("paydlg").showModal(); return;
+  }
+  // Pix pelo Mercado Pago (confirma sozinho)
+  out.innerHTML=`<h3 id="pay-t">Pague com Pix</h3><p class="meta">Pedido #${r.num} · o código vale por 30 minutos</p><div class="big">${brl(r.total)}</div>
+    ${pixBox(p.qr,{b64:p.qr_base64})}
+    <p class="hint" id="pix-wait"><span class="dot"></span> Aguardando o pagamento… esta tela atualiza sozinha.</p>
+    <div class="go"><button class="btn alt" id="pix-later" type="button">Já paguei · ver meu pedido</button></div>`;
+  $("pix-copy").onclick=()=>copyTxt(p.qr,$("pix-code"));
+  $("pix-later").onclick=()=>{$("paydlg").close();goTrack(r.num,r.tel4)};
   $("paydlg").showModal();
+  let n=0;
+  poll=setInterval(async()=>{ if(++n>450){clearInterval(poll);return}
+    try{const o=await api(`/api/orders/${r.num}?t=${r.tel4}`); if(o.status!=="recebido"){clearInterval(poll);if($("paydlg").open)$("paydlg").close();goTrack(r.num,r.tel4,"Pagamento aprovado!")}}catch(e){} },4000);
 }
-function setStatus(num,s,quiet){
-  const o=DB.orders.find(x=>x.num===num); if(!o) return;
-  o.status=s; if(s!=="cancelado"){const idx=STATUS.findIndex(x=>x.k===s);
-    for(const st of STATUS.slice(0,idx+1)) if(!o.hist.some(h=>h.s===st.k)) o.hist.push({s:st.k,t:Date.now()});
-    o.hist=o.hist.filter(h=>{const i=STATUS.findIndex(x=>x.k===h.s);return i>=0&&i<=idx});
-  } else o.hist.push({s:"cancelado",t:Date.now()});
-  saveDB();
-}
-function showDone(o){
-  location.hash="acompanhar"; $("t-num").value=o.num; $("t-tel").value=o.cliente.tel.slice(-4); renderTrack(o,true);
-}
+function goTrack(num,t,banner){ $("t-num").value=num; $("t-tel").value=t; trackBanner=banner||""; if(location.hash!=="#acompanhar") location.hash="acompanhar"; else route(); fetchTrack(); }
 
-/* ============ Mensagens de WhatsApp ============ */
+/* ============ WhatsApp ============ */
 const wa=(num,msg)=>"https://wa.me/"+digits(num)+"?text="+encodeURIComponent(msg);
-const lojaLink=msg=>S().whatsapp?wa(S().whatsapp,msg):"https://ig.me/m/"+S().instagram;
+const lojaLink=msg=>S().whatsapp?wa(S().whatsapp,msg):"https://ig.me/m/"+(S().instagram||"");
 function orderText(o){
-  const payN={pix:"Pix",cartao:"Cartão",dinheiro:o.ship.tipo==="retirada"?"Na retirada":"Na entrega"}[o.pay];
   return [`*Pedido #${o.num} – Patty Sonhos Moda*`,"",...o.items.map(l=>`• ${l.name} – Tam. ${l.s} – ${l.q} un. – ${brl(l.price*l.q)}`),"",
     `Subtotal: ${brl(o.sub)}`,o.desc?`Cupom ${o.cupom}: − ${brl(o.desc)}`:"",`Frete: ${o.ship.tipo==="retirada"?"Retirada":o.frete?brl(o.frete):"Grátis"}`,`*Total: ${brl(o.total)}*`,"",
-    `*Nome:* ${o.cliente.nome}`,`*Pagamento:* ${payN}${o.status!=="recebido"&&o.pay!=="dinheiro"?" (aprovado)":""}`,
+    `*Nome:* ${o.nome||o.cliente?.nome}`,`*Pagamento:* ${payName(o)}${o.pay!=="dinheiro"&&o.status!=="recebido"&&o.status!=="cancelado"?" (aprovado)":""}`,
     `*Entrega:* ${o.ship.tipo==="retirada"?"Vou retirar no local":o.ship.end}`,o.obs?`*Obs.:* ${o.obs}`:""].filter(x=>x!=="").join("\n");
 }
 
-/* ============ Acompanhar pedido ============ */
+/* ============ Acompanhar ============ */
+let trackBanner="";
 function timeline(o){
   if(o.status==="cancelado") return `<div class="cancel">Este pedido foi cancelado. Fale com a loja se tiver dúvidas.</div>`;
-  const idx=STATUS.findIndex(s=>s.k===o.status);
-  return `<ol class="tl">${STATUS.map((s,i)=>{const h=o.hist.find(x=>x.s===s.k);
-    return `<li class="${i<=idx?"done":"todo"} ${i===idx?"now":""}"><div><b>${esc(stLabel(o,s.k))}</b><small>${h?fmtDate(h.t):i===idx+1?"Próxima etapa":""}${s.k==="enviado"&&o.rastreio?` · Código: ${esc(o.rastreio)}`:""}</small></div></li>`}).join("")}</ol>`;
+  const idx=STATUS.indexOf(o.status);
+  return `<ol class="tl">${STATUS.map((k,i)=>{const h=(o.hist||[]).find(x=>x.s===k);
+    return `<li class="${i<=idx?"done":"todo"} ${i===idx?"now":""}"><div><b>${esc(stLabel(o,k))}</b><small>${h?fmtDate(h.t):i===idx+1?"Próxima etapa":""}${k==="enviado"&&o.rastreio?` · Código: ${esc(o.rastreio)}`:""}</small></div></li>`}).join("")}</ol>`;
 }
-function itemsHTML(o){return `<ul class="items">${o.items.map(l=>`<li><img src="${P[l.id]?.img||"img/logo.png"}" alt=""><div><b>${esc(l.name)}</b><small>Tam. ${esc(l.s)} · ${l.q} un.</small></div><b>${brl(l.price*l.q)}</b></li>`).join("")}</ul>`}
-function renderTrack(o,fresh){
-  const payN={pix:"Pix",cartao:"Cartão",dinheiro:"Na "+(o.ship.tipo==="retirada"?"retirada":"entrega")}[o.pay];
+const itemsHTML=o=>`<ul class="items">${o.items.map(l=>`<li><img src="${esc(P[l.id]?.img||"img/logo.png")}" alt=""><div><b>${esc(l.name)}</b><small>Tam. ${esc(l.s)} · ${l.q} un.</small></div><b>${brl(l.price*l.q)}</b></li>`).join("")}</ul>`;
+function renderTrack(o){
   $("t-err").textContent="";
+  const waiting=o.status==="recebido"&&o.pay==="pix"&&o.pix?.qr;
+  const fresh=!!trackBanner;
   $("t-out").innerHTML=`<div class="order">
-    ${fresh?`<p class="tagdemo" style="margin:0 0 10px">${o.pay==="dinheiro"?"Pedido enviado!":"Pagamento aprovado!"}</p>`:""}
-    <h3>Pedido #${o.num}</h3><p class="meta">Feito em ${fmtDate(o.created)} · ${esc(o.cliente.nome)}</p>
+    ${trackBanner?`<p class="tagdemo" style="margin:0 0 10px">${esc(trackBanner)}</p>`:""}
+    <h3>Pedido #${o.num}</h3><p class="meta">Feito em ${fmtDate(o.created)} · ${esc(o.nome)}</p>
+    ${waiting?`<div class="paywait"><b>Falta pagar o Pix de ${brl(o.total)}</b>${o.pix.chave?"<small>Depois de pagar, envie o comprovante para a loja.</small>":"<small>Assim que o Pix cair, o pedido é aprovado sozinho.</small>"}
+      <div class="paybox">${pixBox(o.pix.qr,{b64:o.pix.qr_base64,id:"tp"})}</div></div>`:""}
     ${timeline(o)}
-    ${itemsHTML(o)}${sumHTML({sub:o.sub,desc:o.desc,frete:o.frete,total:o.total},o.ship.tipo,o.cupom)}
-    <div class="kv"><div><small>Pagamento</small>${esc(payN)}</div><div><small>${o.ship.tipo==="retirada"?"Retirada":"Entrega"}</small>${esc(o.ship.tipo==="retirada"?S().retirada:o.ship.end)}</div></div>
-    <div class="ctas"><a class="btn" target="_blank" rel="noopener" href="${lojaLink(orderText(o))}">${waIcon}${fresh?"Enviar comprovante à loja":"Falar com a loja sobre este pedido"}</a><button class="btn alt" id="t-refresh" type="button">Atualizar</button></div>
+    ${itemsHTML(o)}${sumHTML(o,o.ship.tipo,o.cupom)}
+    <div class="kv"><div><small>Pagamento</small>${esc(payName(o))}</div><div><small>${o.ship.tipo==="retirada"?"Retirada":"Entrega"}</small>${esc(o.ship.tipo==="retirada"?S().retirada:o.ship.end)}</div></div>
+    <div class="ctas"><a class="btn wa" target="_blank" rel="noopener" href="${lojaLink(orderText(o)+(waiting&&o.pix.chave?"\n\nJá fiz o Pix. Segue o comprovante:":""))}">${waIcon}${waiting&&o.pix.chave?"Enviar comprovante à loja":fresh?"Enviar pedido para a loja no WhatsApp":"Falar com a loja sobre este pedido"}</a><button class="btn alt" id="t-refresh" type="button">Atualizar</button></div>
   </div>`;
-  $("t-refresh").onclick=()=>{DB=LS.get(DBKEY,DB);const n=DB.orders.find(x=>x.num===o.num);if(n)renderTrack(n);toast("Atualizado")};
+  $("t-refresh").onclick=()=>{trackBanner="";fetchTrack()};
+  if(waiting) $("tp-copy").onclick=()=>copyTxt(o.pix.qr,$("tp-code"));
 }
-$("trackform").addEventListener("submit",e=>{
-  e.preventDefault(); DB=LS.get(DBKEY,DB);
-  const o=DB.orders.find(x=>String(x.num)===digits(val("t-num")));
-  if(!o||o.cliente.tel.slice(-4)!==digits(val("t-tel"))){$("t-out").innerHTML="";$("t-err").textContent="Não encontramos esse pedido. Confira o número e o final do telefone.";return}
-  renderTrack(o);
-});
+async function fetchTrack(){
+  const n=digits(val("t-num")), t=digits(val("t-tel"));
+  if(!n||t.length!==4){$("t-err").textContent="Digite o número do pedido e os 4 últimos dígitos do telefone.";return}
+  try{renderTrack(await api(`/api/orders/${n}?t=${t}`))}catch(e){$("t-out").innerHTML="";$("t-err").textContent="Não encontramos esse pedido. Confira o número e o final do telefone."}
+}
+$("trackform").addEventListener("submit",e=>{e.preventDefault();trackBanner="";fetchTrack()});
 function trackStart(){
-  const mine=LS.get("psm-meus",[]).map(n=>DB.orders.find(o=>o.num===n)).filter(Boolean);
-  if(!$("t-out").innerHTML) $("t-out").innerHTML=mine.length?`<h3 style="font-size:24px;margin-bottom:10px">Seus pedidos neste aparelho</h3><div class="olist">${mine.map(o=>`<button class="orow" data-mine="${o.num}"><span class="n">#${o.num}</span><span><b>${o.items.length} ${o.items.length>1?"itens":"item"}</b><small>${fmtDate(o.created)}</small></span><span class="t">${brl(o.total)}</span><span class="pill s-${o.status}">${esc(stLabel(o,o.status))}</span></button>`).join("")}</div>`
-    :`<p class="hint">O número do pedido aparece na confirmação da compra.${DB.orders.some(o=>o.exemplo)?" Para testar: pedido 1002, final 0102.":""}</p>`;
+  if($("t-out").innerHTML) return;
+  const mine=LS.get("psm-meus",[]);
+  $("t-out").innerHTML=mine.length?`<h3 style="font-size:24px;margin-bottom:10px">Seus pedidos neste aparelho</h3><div class="olist">${mine.map(m=>`<button class="orow" data-mine="${m.num}" data-t="${esc(m.t)}"><span class="n">#${m.num}</span><span><b>Ver andamento</b></span></button>`).join("")}</div>`
+    :`<p class="hint">O número do pedido aparece na confirmação da compra.${CAT.demo?" Para testar: pedido 1002, final 0102.":""}</p>`;
 }
-$("t-out").addEventListener("click",e=>{const b=e.target.closest("[data-mine]");if(b){const o=DB.orders.find(x=>x.num===+b.dataset.mine);$("t-num").value=o.num;$("t-tel").value=o.cliente.tel.slice(-4);renderTrack(o)}});
+$("t-out").addEventListener("click",e=>{const b=e.target.closest("[data-mine]");if(b){$("t-num").value=b.dataset.mine;$("t-tel").value=b.dataset.t;fetchTrack()}});
 
-/* ============ Painel da loja ============ */
-let admOn=false;try{admOn=sessionStorage.getItem("psm-adm")==="1"}catch(e){}
-let admin={on:admOn,tab:"pedidos",filter:"todos"};
+/* ============ Painel ============ */
+let admin={on:!!SS.get("psm-tk"),tab:"pedidos",filter:"todos",orders:[],last:0,pcat:"todos",pq:""};
 const ADM=$("adm");
+const TABS=[["pedidos","Pedidos"],["produtos","Produtos"],["cupons","Cupons"],["pagamentos","Pagamentos"],["loja","Loja"]];
 function renderAdmin(){
-  DB=LS.get(DBKEY,DB);
   if(!admin.on){
     ADM.innerHTML=`<a class="back" href="#inicio">‹ Voltar para a loja</a><form class="login" id="login"><img src="img/logo.png" alt=""><h2>Painel da loja</h2>
-      <input id="pw" type="password" autocomplete="current-password" placeholder="Senha do painel">
-      <p class="ferr" id="pw-err"></p><button class="btn">Entrar</button><p class="hint">Na demonstração, a senha é <b>patty123</b>.</p></form>`;
-    $("login").onsubmit=e=>{e.preventDefault();if($("pw").value===S().senha){admin.on=true;try{sessionStorage.setItem("psm-adm","1")}catch(_){}renderAdmin()}else $("pw-err").textContent="Senha incorreta."};
+      <input id="pw" type="password" autocomplete="current-password" placeholder="Senha do painel" aria-label="Senha do painel">
+      <p class="ferr" id="pw-err"></p><button class="btn">Entrar</button>${CAT.demo?'<p class="hint">Na demonstração, a senha é <b>patty123</b>.</p>':""}</form>`;
+    $("login").onsubmit=async e=>{e.preventDefault();try{const r=await api("/api/admin/login",{method:"POST",body:{senha:$("pw").value}});SS.set("psm-tk",r.token);admin.on=true;renderAdmin()}catch(err){$("pw-err").textContent=err.message}};
     return;
   }
-  const tabs=[["pedidos","Pedidos"],["produtos","Produtos"],["config","Configurações"]];
   ADM.innerHTML=`<div class="adm-top"><div><a class="back" href="#inicio" style="margin:0">‹ Ver loja</a><h2>Painel da loja</h2></div><button class="btn alt small" id="logout">Sair</button></div>
-    <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${admin.tab===k}">${l}</button>`).join("")}</div><div id="adm-body"></div>`;
-  $("logout").onclick=()=>{admin.on=false;try{sessionStorage.removeItem("psm-adm")}catch(_){}renderAdmin()};
-  ({pedidos:admOrders,produtos:admProducts,config:admConfig})[admin.tab]();
+    <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${admin.tab===k}">${l}</button>`).join("")}</div><div id="adm-body"><p class="hint">Carregando…</p></div>`;
+  $("logout").onclick=()=>{SS.set("psm-tk",null);admin.on=false;renderAdmin()};
+  ({pedidos:admOrders,produtos:admProducts,cupons:admCoupons,pagamentos:admPay,loja:admStore})[admin.tab]();
 }
 ADM.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t){admin.tab=t.dataset.tab;renderAdmin()}});
-function admOrders(){
-  const os=DB.orders, today=new Date().toDateString();
-  const paidMonth=os.filter(o=>o.status!=="cancelado"&&(o.status!=="recebido")&&new Date(o.created).getMonth()===new Date().getMonth()).reduce((a,o)=>a+o.total,0);
-  const k=[["Pedidos hoje",os.filter(o=>new Date(o.created).toDateString()===today).length],
-    ["Aguardando pagamento",os.filter(o=>o.status==="recebido").length,1],
-    ["Para separar ou enviar",os.filter(o=>o.status==="pago"||o.status==="separando").length,1],
-    ["Vendido no mês",brl(paidMonth)]];
-  const F=[["todos","Todos"],["recebido","Recebidos"],["pago","Pagos"],["separando","Em separação"],["enviado","Enviados / prontos"],["entregue","Entregues"],["cancelado","Cancelados"]];
-  const list=os.filter(o=>admin.filter==="todos"||o.status===admin.filter);
-  $("adm-body").innerHTML=`<div class="kpis">${k.map(([l,v,h])=>`<div class="${h&&v?"hot":""}"><b>${v}</b><small>${l}</small></div>`).join("")}</div>
-    <div class="filters">${F.map(([k,l])=>`<button data-f="${k}" aria-pressed="${admin.filter===k}">${l}</button>`).join("")}</div>
-    <div class="olist">${list.length?list.map(o=>`<button class="orow" data-o="${o.num}"><span class="n">#${o.num}</span><span><b>${esc(o.cliente.nome)}</b><small>${fmtDate(o.created)} · ${(n=>n+(n>1?" peças":" peça"))(o.items.reduce((a,l)=>a+l.q,0))} · ${o.ship.tipo==="retirada"?"Retirada":"Entrega"}</small></span><span class="t">${brl(o.total)}</span><span class="pill s-${o.status}">${esc(stLabel(o,o.status))}</span></button>`).join(""):`<div class="emptybox">Nenhum pedido aqui.</div>`}</div>`;
-  $("adm-body").onclick=e=>{const f=e.target.closest("[data-f]");if(f){admin.filter=f.dataset.f;admOrders();return}
-    const r=e.target.closest("[data-o]");if(r) openOrder(+r.dataset.o)};
+const errBox=e=>`<div class="emptybox">${esc(e.message)}</div>`;
+
+/* ---- Pedidos ---- */
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.18].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.16);o.connect(g).connect(a.destination);o.start(a.currentTime+d);o.stop(a.currentTime+d+.17)})}catch(e){}}
+async function admOrders(quiet){
+  let d; try{d=await api("/api/admin/orders")}catch(e){if(!quiet)$("adm-body").innerHTML=errBox(e);return}
+  const top=d.orders[0]?.num||0;
+  if(quiet&&admin.last&&top>admin.last){beep();toast(`Novo pedido #${top}!`);document.title="(novo pedido) "+document.title.replace(/^\(novo pedido\) /,"");
+    if(window.Notification&&Notification.permission==="granted") try{new Notification("Novo pedido na loja",{body:`Pedido #${top} · ${brl(d.orders[0].total)}`,icon:"img/logo.png"})}catch(e){}}
+  admin.last=Math.max(admin.last,top);
+  if(quiet&&(admin.tab!=="pedidos"||document.body.dataset.view!=="admin")) return;
+  admin.orders=d.orders; const k=d.kpis||{};
+  const F=[["todos","Todos"],["recebido","Aguardando pagamento"],["pago","Pagos"],["separando","Em separação"],["enviado","Enviados / prontos"],["entregue","Entregues"],["cancelado","Cancelados"]];
+  const draw=()=>{const list=admin.orders.filter(o=>admin.filter==="todos"||o.status===admin.filter);
+    $("adm-body").innerHTML=`<div class="kpis"><div><b>${k.hoje||0}</b><small>Pedidos hoje</small></div><div class="${k.aguardando?"hot":""}"><b>${k.aguardando||0}</b><small>Aguardando pagamento</small></div>
+      <div class="${k.separar?"hot":""}"><b>${k.separar||0}</b><small>Para separar ou enviar</small></div><div><b>${brl(k.mes||0)}</b><small>Vendido no mês</small></div></div>
+      <div class="filters">${F.map(([f,l])=>`<button data-f="${f}" aria-pressed="${admin.filter===f}">${l}</button>`).join("")}<button data-reload>Atualizar</button></div>
+      <p class="help" style="margin:0 0 10px">A lista atualiza sozinha a cada 30 segundos e toca um aviso quando chega pedido novo.</p>
+      <div class="olist">${list.length?list.map(o=>{const n=o.items.reduce((a,l)=>a+l.q,0);return `<button class="orow" data-o="${o.num}"><span class="n">#${o.num}</span><span><b>${esc(o.cliente.nome)}</b><small>${fmtDate(o.created)} · ${n} ${n>1?"peças":"peça"} · ${o.ship.tipo==="retirada"?"Retirada":"Entrega"} · ${esc(payName(o))}${o.pix?.chave?" (chave)":""}</small></span><span class="t">${brl(o.total)}</span><span class="pill s-${o.status}">${esc(stLabel(o,o.status))}</span></button>`}).join(""):`<div class="emptybox">Nenhum pedido aqui.</div>`}</div>`;};
+  draw();
+  $("adm-body").onclick=e=>{const f=e.target.closest("[data-f]");if(f){admin.filter=f.dataset.f;draw();return}
+    if(e.target.closest("[data-reload]")){admOrders();return}
+    const r=e.target.closest("[data-o]");if(r) openOrder(admin.orders.find(o=>o.num===+r.dataset.o))};
 }
-function openOrder(num){
-  const o=DB.orders.find(x=>x.num===num); const payN={pix:"Pix",cartao:"Cartão",dinheiro:"Na "+(o.ship.tipo==="retirada"?"retirada":"entrega")}[o.pay];
-  const next=STATUS[STATUS.findIndex(s=>s.k===o.status)+1];
+setInterval(()=>{if(admin.on&&document.body.dataset.view==="admin"&&!document.hidden) admOrders(true)},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden) document.title=document.title.replace(/^\(novo pedido\) /,"")});
+function openOrder(o){
+  const next=STATUS[STATUS.indexOf(o.status)+1];
   const msg=`Oi, ${o.cliente.nome.split(" ")[0]}! Aqui é da Patty Sonhos Moda. Seu pedido #${o.num} está: *${stLabel(o,o.status)}*.${o.rastreio?` Código de rastreio: ${o.rastreio}.`:""} Acompanhe pelo site com o número do pedido e o final do seu telefone.`;
-  $("od-out").innerHTML=`<h3 id="od-t">Pedido #${o.num}</h3><p class="meta">${fmtDate(o.created)} · <span class="pill s-${o.status}">${esc(stLabel(o,o.status))}</span>${o.exemplo?' <span class="tagdemo">exemplo</span>':""}</p>
-    <label>Mudar etapa</label><div class="stbtns">${[...STATUS.map(s=>s.k),"cancelado"].map(k=>`<button data-st="${k}" aria-pressed="${o.status===k}">${esc(stLabel(o,k))}</button>`).join("")}</div>
-    ${next&&o.status!=="cancelado"?`<button class="btn small" data-st="${next.k}">Avançar para: ${esc(stLabel(o,next.k))}</button>`:""}
-    ${o.ship.tipo==="entrega"?`<label for="od-rast">Código de rastreio (opcional)</label><input id="od-rast" value="${esc(o.rastreio)}" placeholder="Ex.: AA123456789BR">`:""}
-    ${itemsHTML(o)}${sumHTML({sub:o.sub,desc:o.desc,frete:o.frete,total:o.total},o.ship.tipo,o.cupom)}
-    <div class="kv"><div><small>Cliente</small>${esc(o.cliente.nome)}<br>${esc(o.cliente.tel)}</div><div><small>Pagamento</small>${esc(payN)}</div>
-    <div style="grid-column:1/-1"><small>${o.ship.tipo==="retirada"?"Retirada no local":"Endereço de entrega"}</small>${esc(o.ship.tipo==="retirada"?"Cliente vai retirar":o.ship.end)}</div>${o.obs?`<div style="grid-column:1/-1"><small>Observações</small>${esc(o.obs)}</div>`:""}</div>
-    <div class="row-actions"><a class="btn" target="_blank" rel="noopener" href="${wa("55"+o.cliente.tel,msg)}">${waIcon}Avisar cliente no WhatsApp</a></div>`;
+  const confirmPix=o.status==="recebido"&&o.pay==="pix"&&o.pix?.chave;
+  $("od-out").innerHTML=`<h3 id="od-t">Pedido #${o.num}</h3><p class="meta">${fmtDate(o.created)} · <span class="pill s-${o.status}">${esc(stLabel(o,o.status))}</span>${o.simulado?' <span class="tagdemo">pagamento de teste</span>':""}${o.exemplo?' <span class="tagdemo">exemplo</span>':""}</p>
+    ${confirmPix?`<div class="alert"><b>Pix direto na sua chave</b>Confira no app do seu banco se caiu um Pix de <b>${brl(o.total)}</b> de ${esc(o.cliente.nome)}. Se caiu, confirme:<button class="btn small" data-st="pago">Confirmar: Pix recebido</button></div>`:""}
+    <label>Mudar etapa</label><div class="stbtns">${[...STATUS,"cancelado"].map(k=>`<button data-st="${k}" aria-pressed="${o.status===k}">${esc(stLabel(o,k))}</button>`).join("")}</div>
+    ${next&&o.status!=="cancelado"&&!confirmPix?`<button class="btn small" data-st="${next}">Avançar para: ${esc(stLabel(o,next))}</button>`:""}
+    ${o.ship.tipo==="entrega"?`<label for="od-rast">Código de rastreio (opcional)</label><input id="od-rast" value="${esc(o.rastreio||"")}" placeholder="Ex.: AA123456789BR">`:""}
+    ${itemsHTML(o)}${sumHTML(o,o.ship.tipo,o.cupom)}
+    <div class="kv"><div><small>Cliente</small>${esc(o.cliente.nome)}<br>${esc(o.cliente.tel)}${o.cliente.email?`<br>${esc(o.cliente.email)}`:""}</div><div><small>Pagamento</small>${esc(payName(o))}${o.pix?.chave?" direto na chave":""}${o.mp_id?`<br><small>Mercado Pago: ${esc(o.mp_id)}</small>`:""}</div>
+    <div style="grid-column:1/-1"><small>${o.ship.tipo==="retirada"?"Retirada no local":"Endereço de entrega"}</small>${esc(o.ship.tipo==="retirada"?"Cliente vai retirar":o.ship.end)}</div>${o.obs?`<div style="grid-column:1/-1"><small>Observações da cliente</small>${esc(o.obs)}</div>`:""}</div>
+    <label for="od-nota">Anotação interna (só você vê)</label><textarea id="od-nota" placeholder="Ex.: separar embalagem de presente">${esc(o.nota||"")}</textarea>
+    <div class="row-actions"><a class="btn wa" target="_blank" rel="noopener" href="${wa((o.cliente.tel.length<=11?"55":"")+o.cliente.tel,msg)}">${waIcon}Avisar cliente no WhatsApp</a></div>`;
+  const patch=async body=>{try{const n=await api(`/api/admin/orders/${o.num}`,{method:"PATCH",body});const i=admin.orders.findIndex(x=>x.num===o.num);admin.orders[i]={...admin.orders[i],...n};toast("Salvo ✓");openOrder(admin.orders[i]);admOrders()}catch(e){toast(e.message)}};
   $("od-out").onclick=e=>{const b=e.target.closest("[data-st]");if(!b)return;
     if(b.dataset.st==="cancelado"&&o.status!=="cancelado"&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Toque de novo para cancelar";return}
-    setStatus(o.num,b.dataset.st);toast("Etapa atualizada ✓");openOrder(o.num);admOrders()};
-  const r=$("od-rast"); if(r) r.onchange=()=>{o.rastreio=r.value.trim();saveDB();toast("Código salvo ✓")};
+    patch({status:b.dataset.st})};
+  const r=$("od-rast"); if(r) r.onchange=()=>patch({rastreio:r.value.trim()});
+  $("od-nota").onchange=e=>patch({nota:e.target.value.trim()});
   if(!$("odlg").open) $("odlg").showModal();
 }
-function admProducts(){
-  $("adm-body").innerHTML=`<p class="hint" style="margin-top:0">Toque num tamanho para marcar como esgotado. Desligue “No site” para esconder o modelo.</p><div class="plist">${Object.values(P).map(p=>{const c=conf(p.id);return `<div class="prow" data-p="${p.id}">
-    <img src="${p.img}" alt=""><div><b>${esc(p.name)}</b><br><small>${esc(CATN[p.cat])}</small><div class="sz">${sizesOf(p).map(s=>`<button data-sz="${esc(s)}" aria-pressed="${!c.off.includes(s)}" aria-label="Tamanho ${esc(s)}">${esc(s)}</button>`).join("")}</div></div>
-    <label class="money">R$ <input type="number" step="0.01" min="0" inputmode="decimal" value="${c.price.toFixed(2)}" aria-label="Preço de ${esc(p.name)}"></label>
-    <label class="switch"><input type="checkbox" ${c.active?"checked":""}>No site</label></div>`}).join("")}</div>`;
-  const body=$("adm-body"); const upd=(id,f)=>{DB.prod[id]={...conf(id),...(DB.prod[id]||{})};f(DB.prod[id]);saveDB();renderStore()};
-  body.onclick=e=>{const b=e.target.closest("[data-sz]");if(!b)return;const id=b.closest("[data-p]").dataset.p,s=b.dataset.sz;
-    upd(id,d=>{d.off=d.off.includes(s)?d.off.filter(x=>x!==s):[...d.off,s]});b.setAttribute("aria-pressed",!DB.prod[id].off.includes(s))};
-  body.onchange=e=>{const row=e.target.closest("[data-p]");if(!row)return;const id=row.dataset.p;
-    if(e.target.type==="number") upd(id,d=>d.price=Math.max(0,+e.target.value||0)); else upd(id,d=>d.active=e.target.checked); toast("Salvo ✓")};
+
+/* ---- Produtos ---- */
+async function admProducts(){
+  await loadCatalog();
+  const cats=Object.entries(CAT.cats);
+  $("adm-body").innerHTML=`<div class="ptools"><button class="btn small" id="p-new">+ Novo produto</button><input id="p-q" type="search" placeholder="Buscar produto" value="${esc(admin.pq)}" aria-label="Buscar produto"></div>
+    <div class="filters">${[["todos","Todos"],...cats].map(([k,l])=>`<button data-pc="${k}" aria-pressed="${admin.pcat===k}">${esc(l)}</button>`).join("")}</div>
+    <p class="help" style="margin:0 0 10px">Toque num tamanho para marcar como esgotado. Preço e “No site” salvam na hora. Use <b>Editar</b> para trocar foto, nome, tamanhos ou descrição.</p>
+    <div class="plist" id="plist"></div>`;
+  const draw=()=>{const q=admin.pq.toLowerCase();const list=CAT.products.filter(p=>(admin.pcat==="todos"||p.cat===admin.pcat)&&(!q||p.name.toLowerCase().includes(q)));
+    $("plist").innerHTML=list.length?list.map(p=>`<div class="prow" data-p="${esc(p.id)}">
+    <img src="${esc(p.img)}" alt=""><div><b>${esc(p.name)}</b>${p.active?"":' <span class="pill s-cancelado">fora do site</span>'}<br><small>${esc(CAT.cats[p.cat])}</small><div class="sz">${p.sizes.map(s=>`<button data-sz="${esc(s)}" aria-pressed="${!p.off.includes(s)}" aria-label="Tamanho ${esc(s)}">${esc(s)}</button>`).join("")}</div></div>
+    <label class="money">R$ <input type="number" step="0.01" min="0" inputmode="decimal" value="${(+p.price).toFixed(2)}" aria-label="Preço de ${esc(p.name)}"></label>
+    <div class="pact"><label class="switch"><input type="checkbox" ${p.active?"checked":""}>No site</label><button class="btn alt small" data-edit>Editar</button></div></div>`).join(""):`<div class="emptybox">Nenhum produto encontrado.</div>`};
+  draw();
+  $("p-q").oninput=e=>{admin.pq=e.target.value;draw()};
+  $("p-new").onclick=()=>editProduct(null);
+  const body=$("adm-body");
+  const save=async(id,f)=>{const p=P[id];const n={price:p.price,active:p.active,off:[...p.off]};f(n);
+    try{await api(`/api/admin/products/${id}`,{method:"PUT",body:n});Object.assign(p,n);renderStore();renderCart();toast("Salvo ✓");return true}catch(e){toast(e.message);return false}};
+  body.onclick=async e=>{
+    const c=e.target.closest("[data-pc]"); if(c){admin.pcat=c.dataset.pc;body.querySelectorAll("[data-pc]").forEach(b=>b.setAttribute("aria-pressed",b===c));draw();return}
+    const ed=e.target.closest("[data-edit]"); if(ed){editProduct(P[ed.closest("[data-p]").dataset.p]);return}
+    const b=e.target.closest("[data-sz]");if(!b)return;const id=b.closest("[data-p]").dataset.p,s=b.dataset.sz;
+    if(await save(id,n=>{n.off=n.off.includes(s)?n.off.filter(x=>x!==s):[...n.off,s]})) b.setAttribute("aria-pressed",!P[id].off.includes(s))};
+  body.onchange=async e=>{const row=e.target.closest("[data-p]");if(!row)return;const id=row.dataset.p;
+    if(e.target.type==="number") save(id,n=>n.price=Math.max(0,+e.target.value||0)); else if(e.target.type==="checkbox"&&await save(id,n=>n.active=e.target.checked)) draw()};
 }
-function admConfig(){
-  const s=S();
+// Ajusta a foto ao tamanho da categoria (todas ficam iguais) e comprime
+async function prepImage(file,cat){
+  const [W,H]=PHOTO[cat]||[800,1000];
+  let src;
+  try{src=await createImageBitmap(file)}catch(e){
+    src=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("Não consegui abrir essa foto. Tente uma foto JPG ou PNG."));i.src=URL.createObjectURL(file)})}
+  const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);
+  const s=Math.max(W/src.width,H/src.height),w=src.width*s,h=src.height*s;
+  x.drawImage(src,(W-w)/2,Math.max(H-h,(H-h)*0.25),w,h);
+  let d=c.toDataURL("image/webp",.82); if(!d.startsWith("data:image/webp")) d=c.toDataURL("image/jpeg",.85);
+  return d;
+}
+const SIZE_PRESETS=[["Adulto","P, M, G, GG"],["Adulto + EXG","P, M, G, GG, EXG"],["Plus size","G1, G2, G3, G4"],["Infantil","2, 4, 6, 8, 10, 12"],["Tamanho único","Único"]];
+function editProduct(p){
+  const isNew=!p;
+  const st={imgs:p?[...p.imgs]:[],cat:p?.cat||(admin.pcat!=="todos"?admin.pcat:"fem")};
+  const out=$("ed-out");
+  out.innerHTML=`<h3 id="ed-t">${isNew?"Novo produto":"Editar produto"}</h3>
+    <form class="pform" id="pform" novalidate>
+      <label>Fotos</label><p class="help">A primeira foto é a da vitrine. Ela é ajustada sozinha ao tamanho das outras fotos da categoria.</p>
+      <div class="pphotos" id="pphotos"></div>
+      <label for="pf-name">Nome</label><input id="pf-name" value="${esc(p?.name||"")}" placeholder="Ex.: Baby doll corações" maxlength="80">
+      <div class="row2"><div><label for="pf-cat">Categoria</label><select id="pf-cat">${Object.entries(CAT.cats).map(([k,l])=>`<option value="${k}" ${st.cat===k?"selected":""}>${esc(l)}</option>`).join("")}</select></div>
+      <div><label for="pf-price">Preço (R$)</label><input id="pf-price" type="number" step="0.01" min="0" inputmode="decimal" value="${p?(+p.price).toFixed(2):""}" placeholder="59,90"></div></div>
+      <label for="pf-sizes">Tamanhos</label><div class="chips">${SIZE_PRESETS.map(([l,v])=>`<button type="button" data-preset="${esc(v)}">${esc(l)}</button>`).join("")}</div>
+      <input id="pf-sizes" value="${esc((p?.sizes||["P","M","G","GG"]).join(", "))}" placeholder="P, M, G, GG"><p class="help">Separe por vírgula.</p>
+      <label for="pf-desc">Descrição (opcional)</label><textarea id="pf-desc" maxlength="300" placeholder="Tecido, detalhes, modelagem…">${esc(p?.desc||"")}</textarea>
+      <label class="switch" style="margin-top:12px"><input type="checkbox" id="pf-active" ${!p||p.active?"checked":""}>Mostrar no site</label>
+      <p class="ferr" id="pf-err"></p>
+      <div class="go stack"><button class="btn" id="pf-save">${isNew?"Criar produto":"Salvar alterações"}</button>${isNew?"":'<button type="button" class="btn danger" id="pf-del">Excluir produto</button>'}</div>
+    </form>`;
+  const drawPhotos=()=>{$("pphotos").innerHTML=st.imgs.map((u,i)=>`<figure><img src="${esc(u)}" alt="Foto ${i+1}">${i===0?'<span class="main">Vitrine</span>':`<button type="button" data-main="${i}" title="Usar na vitrine">★</button>`}<button type="button" class="rm" data-rmimg="${i}" aria-label="Remover foto ${i+1}">×</button></figure>`).join("")
+    +(st.imgs.length<6?`<label class="addph"><input type="file" accept="image/*" multiple id="pf-file"><span>+<small>Adicionar foto</small></span></label>`:"");
+    const f=$("pf-file"); if(f) f.onchange=async e=>{const files=[...e.target.files].slice(0,6-st.imgs.length);
+      for(const file of files){toast("Enviando foto…");try{const d=await prepImage(file,$("pf-cat").value);const r=await api("/api/admin/upload",{method:"POST",body:{data:d}});st.imgs.push(r.url);drawPhotos()}catch(err){$("pf-err").textContent=err.message}}
+      if(files.length) toast("Foto adicionada ✓")}};
+  drawPhotos();
+  $("pphotos").onclick=e=>{const m=e.target.closest("[data-main]"),r=e.target.closest("[data-rmimg]");
+    if(m){const [x]=st.imgs.splice(+m.dataset.main,1);st.imgs.unshift(x);drawPhotos()}
+    if(r){st.imgs.splice(+r.dataset.rmimg,1);drawPhotos()}};
+  out.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>$("pf-sizes").value=b.dataset.preset);
+  $("pform").onsubmit=async e=>{e.preventDefault();
+    const body={name:val("pf-name"),cat:$("pf-cat").value,price:+String(val("pf-price")).replace(",","."),sizes:val("pf-sizes").split(",").map(s=>s.trim()).filter(Boolean),
+      desc:val("pf-desc"),active:$("pf-active").checked,imgs:st.imgs};
+    if(!isNew) body.off=p.off.filter(s=>body.sizes.includes(s));
+    const btn=$("pf-save");btn.disabled=true;
+    try{await api(isNew?"/api/admin/products":`/api/admin/products/${p.id}`,{method:isNew?"POST":"PUT",body});$("edlg").close();toast(isNew?"Produto criado ✓":"Produto salvo ✓");admProducts()}
+    catch(err){$("pf-err").textContent=err.message}finally{btn.disabled=false}};
+  const del=$("pf-del"); if(del) del.onclick=async()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent="Toque de novo para excluir";return}
+    try{await api(`/api/admin/products/${p.id}`,{method:"DELETE"});$("edlg").close();toast("Produto excluído");admProducts()}catch(err){$("pf-err").textContent=err.message}};
+  $("edlg").showModal();
+}
+
+/* ---- Cupons ---- */
+const cupText=c=>(c.tipo==="pct"?`${c.valor}% de desconto`:c.tipo==="valor"?`${brl(c.valor)} de desconto`:"Frete grátis")+(c.min?` · compras a partir de ${brl(c.min)}`:"")+(c.ate?` · válido até ${fmtDay(c.ate)}`:"");
+async function admCoupons(){
+  let s; try{s=await api("/api/admin/settings")}catch(e){$("adm-body").innerHTML=errBox(e);return}
+  const today=new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
+  $("adm-body").innerHTML=`<div class="ptools"><button class="btn small" id="c-new">+ Novo cupom</button></div>
+    <p class="help" style="margin:0 0 12px">A cliente digita o código no fim da compra. O desconto é conferido pelo servidor, então ninguém consegue inventar um cupom.</p>
+    <div class="clist">${s.cupons.length?s.cupons.map((c,i)=>{const exp=c.ate&&c.ate<today;return `<div class="ccard${c.ativo&&!exp?"":" off"}" data-c="${i}"><div><b class="code">${esc(c.code)}</b><span>${esc(cupText(c))}</span>
+      <small>Usado ${s.uses[c.code]||0} ${(s.uses[c.code]||0)===1?"vez":"vezes"}${exp?" · <b>expirado</b>":""}</small></div>
+      <div class="pact"><label class="switch"><input type="checkbox" data-on ${c.ativo?"checked":""}>Ativo</label><button class="btn alt small" data-cedit>Editar</button></div></div>`}).join(""):`<div class="emptybox">Nenhum cupom ainda. Crie o primeiro!</div>`}</div>`;
+  const saveAll=async list=>{try{await api("/api/admin/settings",{method:"PUT",body:{cupons:list}});toast("Cupons salvos ✓");return true}catch(e){toast(e.message);return false}};
+  $("c-new").onclick=()=>editCoupon(null,s.cupons,saveAll);
+  $("adm-body").onclick=e=>{const b=e.target.closest("[data-cedit]");if(b) editCoupon(+b.closest("[data-c]").dataset.c,s.cupons,saveAll)};
+  $("adm-body").onchange=async e=>{if(!e.target.matches("[data-on]"))return;const i=+e.target.closest("[data-c]").dataset.c;const list=s.cupons.map((c,j)=>j===i?{...c,ativo:e.target.checked}:c);if(await saveAll(list)) admCoupons()};
+}
+function editCoupon(i,list,saveAll){
+  const c=i==null?{code:"",tipo:"pct",valor:10,min:0,ate:"",ativo:true}:list[i];
+  $("ed-out").innerHTML=`<h3 id="ed-t">${i==null?"Novo cupom":"Editar cupom"}</h3><form class="pform" id="cform" novalidate>
+    <label for="cf-code">Código</label><input id="cf-code" value="${esc(c.code)}" placeholder="Ex.: NATAL15" autocapitalize="characters" maxlength="30">
+    <label>Tipo de desconto</label><div class="opts three" id="cf-tipo">
+      <label><input type="radio" name="cft" value="pct" ${c.tipo==="pct"?"checked":""}><span>Porcentagem<small>Ex.: 10% off</small></span></label>
+      <label><input type="radio" name="cft" value="valor" ${c.tipo==="valor"?"checked":""}><span>Valor fixo<small>Ex.: R$ 20 off</small></span></label>
+      <label><input type="radio" name="cft" value="frete" ${c.tipo==="frete"?"checked":""}><span>Frete grátis<small>Na entrega</small></span></label></div>
+    <div id="cf-vbox"><label for="cf-val" id="cf-vl"></label><input id="cf-val" type="number" step="0.01" min="0" inputmode="decimal" value="${c.tipo==="frete"?"":c.valor}"></div>
+    <div class="row2"><div><label for="cf-min">Compra mínima (R$)</label><input id="cf-min" type="number" step="0.01" min="0" inputmode="decimal" value="${c.min||""}" placeholder="Sem mínimo"></div>
+    <div><label for="cf-ate">Válido até</label><input id="cf-ate" type="date" value="${esc(c.ate)}"></div></div>
+    <p class="help">Deixe “válido até” vazio para o cupom não expirar.</p>
+    <label class="switch" style="margin-top:12px"><input type="checkbox" id="cf-on" ${c.ativo?"checked":""}>Cupom ativo</label>
+    <p class="ferr" id="cf-err"></p>
+    <div class="go stack"><button class="btn">${i==null?"Criar cupom":"Salvar cupom"}</button>${i==null?"":'<button type="button" class="btn danger" id="cf-del">Excluir cupom</button>'}</div></form>`;
+  const sync=()=>{const t=radio("cft");$("cf-vbox").hidden=t==="frete";$("cf-vl").textContent=t==="pct"?"Desconto (%)":"Desconto (R$)"};
+  $("cf-tipo").onchange=sync; sync();
+  $("cform").onsubmit=async e=>{e.preventDefault();
+    const n={code:val("cf-code").toUpperCase().replace(/\s/g,""),tipo:radio("cft"),valor:+val("cf-val")||0,min:+val("cf-min")||0,ate:val("cf-ate"),ativo:$("cf-on").checked};
+    if(!n.code){$("cf-err").textContent="Digite o código.";return}
+    if(list.some((x,j)=>x.code===n.code&&j!==i)){$("cf-err").textContent="Já existe um cupom com esse código.";return}
+    const nl=i==null?[...list,n]:list.map((x,j)=>j===i?n:x);
+    try{await api("/api/admin/settings",{method:"PUT",body:{cupons:nl}});$("edlg").close();toast("Cupom salvo ✓");admCoupons()}catch(err){$("cf-err").textContent=err.message}};
+  const del=$("cf-del"); if(del) del.onclick=async()=>{if(!del.dataset.sure){del.dataset.sure=1;del.textContent="Toque de novo para excluir";return}
+    if(await saveAll(list.filter((_,j)=>j!==i))){$("edlg").close();admCoupons()}};
+  $("edlg").showModal();
+}
+
+/* ---- Pagamentos ---- */
+async function admPay(){
+  let s; try{s=await api("/api/admin/settings")}catch(e){$("adm-body").innerHTML=errBox(e);return}
+  const m=s.modes, pixTxt={mp:"Mercado Pago (confirma sozinho)",chave:"Direto na sua chave Pix",teste:"Não configurado (modo de teste)"}[m.pix];
+  const tipos=[["cpf","CPF ou CNPJ"],["tel","Celular"],["email","E-mail"],["aleatoria","Chave aleatória"]];
+  $("adm-body").innerHTML=`<div class="paystat">
+      <div class="${m.teste?"warn":"ok"}"><small>Pix</small><b>${esc(pixTxt)}</b></div>
+      <div class="${m.cartao==="mp"?"ok":""}"><small>Cartão</small><b>${m.cartao==="mp"?"Mercado Pago":m.cartao==="teste"?"Modo de teste":"Desligado"}</b></div>
+      <div class="${s.tgConectado?"ok":""}"><small>Aviso de pedido novo</small><b>${s.tgConectado?"Telegram ligado":"Só no painel"}</b></div></div>
+    ${m.teste?`<div class="alert"><b>Sua loja ainda está em modo de teste.</b>Os pagamentos são simulados. Escolha abaixo como quer receber: <b>opção 1</b> (sua chave Pix, sem taxa) ou <b>opção 2</b> (Mercado Pago, aprova sozinho e aceita cartão).</div>`:""}
+
+    <section class="pcard"><h3><span class="n">1</span>Pix direto na sua conta <em>sem taxa</em></h3>
+      <p>A cliente paga direto para a sua chave Pix, no banco que você já usa. O dinheiro cai na hora na sua conta.
+      Como o banco não avisa o site, <b>você confirma o pagamento no painel</b> depois de ver o Pix no app do banco. A cliente pode mandar o comprovante pelo WhatsApp.</p>
+      <form class="pform" id="pixf" novalidate>
+        <div class="row2"><div><label for="px-tipo">Tipo da chave</label><select id="px-tipo"><option value="">Escolha…</option>${tipos.map(([k,l])=>`<option value="${k}" ${s.pix.tipo===k?"selected":""}>${l}</option>`).join("")}</select></div>
+        <div><label for="px-chave">Chave Pix</label><input id="px-chave" value="${esc(s.pix.chave)}" placeholder="Sua chave"></div></div>
+        <div class="row2"><div><label for="px-nome">Nome de quem recebe</label><input id="px-nome" maxlength="25" value="${esc(s.pix.nome)}" placeholder="Como aparece no banco"></div>
+        <div><label for="px-cid">Cidade</label><input id="px-cid" maxlength="15" value="${esc(s.pix.cidade)}" placeholder="Ex.: São Paulo"></div></div>
+        <p class="ferr" id="px-err"></p>
+        <div class="row-actions"><button class="btn small">Salvar chave Pix</button>${s.pix.chave?'<button type="button" class="btn alt small" id="px-test">Testar com Pix de R$ 0,01</button><button type="button" class="btn alt small" id="px-off">Remover chave</button>':""}</div>
+        <div id="px-out"></div>
+      </form></section>
+
+    <section class="pcard"><h3><span class="n">2</span>Mercado Pago <em>aprova sozinho + cartão</em></h3>
+      <p>O site gera o Pix pelo Mercado Pago e <b>o pedido é aprovado sozinho</b> quando a cliente paga. Também libera <b>cartão de crédito e débito</b> (a cliente digita o cartão na página segura do Mercado Pago). O Mercado Pago cobra uma taxa por venda: veja os valores no app dele, em “Taxas e prazos”. O dinheiro fica na sua conta do Mercado Pago, de onde você transfere para o seu banco.</p>
+      ${s.mpConectado?`<div class="alert ok"><b>Mercado Pago conectado ✓</b>${s.mpConta?`Conta: ${esc(s.mpConta.nome)}${s.mpConta.email?` (${esc(s.mpConta.email)})`:""}${s.mpConta.teste?" · <b>credencial de teste</b>":""}`:"Configurado no servidor."}</div>
+        ${s.mpViaServidor?"":'<div class="row-actions"><button type="button" class="btn alt small" id="mp-off">Desconectar</button></div>'}`
+      :`<ol class="howto"><li>Entre em <a href="https://www.mercadopago.com.br/developers/panel/app" target="_blank" rel="noopener">mercadopago.com.br/developers</a> com a conta da loja.</li>
+        <li>Clique em <b>Criar aplicação</b>. Dê um nome (ex.: “Loja Patty Sonhos”), escolha <b>Pagamentos on-line</b> e confirme.</li>
+        <li>Abra a aplicação, vá em <b>Credenciais de produção</b> e ative-as se for pedido.</li>
+        <li>Copie o <b>Access Token</b> (começa com <code>APP_USR-</code>), cole abaixo e toque em Conectar.</li></ol>
+        <form class="pform" id="mpf" novalidate><label for="mp-tk">Access Token de produção</label><input id="mp-tk" type="password" autocomplete="off" placeholder="APP_USR-…">
+        <p class="help">Fica guardado só no servidor da loja: não aparece no site nem para as clientes.</p><p class="ferr" id="mp-err"></p>
+        <div class="row-actions"><button class="btn small">Conectar Mercado Pago</button></div></form>`}
+    </section>
+
+    <section class="pcard"><h3>Como a loja recebe</h3>
+      <form class="pform" id="payopt">
+      ${m.mp&&m.chave?`<label>Pix das clientes</label><div class="opts">
+        <label><input type="radio" name="pxm" value="mp" ${s.pix.modo!=="chave"?"checked":""}><span>Pelo Mercado Pago<small>Aprova sozinho · tem taxa</small></span></label>
+        <label><input type="radio" name="pxm" value="chave" ${s.pix.modo==="chave"?"checked":""}><span>Na minha chave<small>Sem taxa · eu confirmo</small></span></label></div>`:""}
+      <label class="switch" style="margin-top:12px"><input type="checkbox" id="po-card" ${s.cartao!==false?"checked":""} ${m.mp?"":"disabled"}>Aceitar cartão (precisa do Mercado Pago)</label>
+      <label class="switch" style="margin-top:12px"><input type="checkbox" id="po-din" ${s.aceitaNaEntrega?"checked":""}>Aceitar pagamento na entrega ou na retirada</label>
+      </form></section>
+
+    <section class="pcard"><h3>Aviso de pedido novo</h3>
+      <p><b>No painel:</b> com esta página aberta, a lista de pedidos atualiza sozinha e toca um som quando chega pedido. <button type="button" class="linkbtn" id="nt-on">Ativar notificação no aparelho</button></p>
+      <p><b>No WhatsApp:</b> depois de comprar, a cliente toca em “Enviar pedido para a loja” e o pedido chega pronto no WhatsApp da loja. ${S().whatsapp?"":'<b>Cadastre o WhatsApp da loja na aba “Loja”.</b>'}</p>
+      <p><b>No Telegram (automático, grátis):</b> o site manda cada pedido novo e cada Pix aprovado para o seu Telegram, mesmo com o painel fechado.</p>
+      ${s.tgConectado?`<div class="alert ok"><b>Telegram ligado ✓</b>Os pedidos chegam para ${esc(s.telegram.nome||"você")}.</div><div class="row-actions"><button type="button" class="btn alt small" id="tg-off">Desligar</button></div>`
+      :`<ol class="howto"><li>No Telegram, procure <b>@BotFather</b>, toque em Começar e mande <code>/newbot</code>.</li><li>Escolha um nome (ex.: “Pedidos Patty Sonhos”) e um usuário terminado em <b>bot</b>.</li>
+        <li>O BotFather manda um <b>token</b>. Copie e cole abaixo.</li><li>Abra o seu robô novo, toque em <b>Começar</b> e mande um “oi”. Depois toque em Conectar.</li></ol>
+        <form class="pform" id="tgf" novalidate><label for="tg-tk">Token do robô</label><input id="tg-tk" type="password" autocomplete="off" placeholder="123456789:AAH…"><p class="ferr" id="tg-err"></p>
+        <div class="row-actions"><button class="btn small">Conectar Telegram</button></div></form>`}
+    </section>`;
+  const put=async b=>{try{await api("/api/admin/settings",{method:"PUT",body:b});await loadCatalog();toast("Salvo ✓");return true}catch(e){toast(e.message);return false}};
+  $("pixf").onsubmit=async e=>{e.preventDefault();$("px-err").textContent="";
+    try{await api("/api/admin/settings",{method:"PUT",body:{pix:{modo:s.pix.modo==="chave"||!m.mp?"chave":"mp",tipo:$("px-tipo").value,chave:val("px-chave"),nome:val("px-nome"),cidade:val("px-cid")}}});await loadCatalog();toast("Chave Pix salva ✓");admPay()}
+    catch(err){$("px-err").textContent=err.message}};
+  const t=$("px-test"); if(t) t.onclick=async()=>{try{const r=await api("/api/admin/pix-teste",{method:"POST",body:{valor:.01}});
+    $("px-out").innerHTML=`<div class="paybox testpix"><p><b>Pix de teste de R$ 0,01</b> para a sua própria chave. Leia com o app do seu banco: deve aparecer o nome <b>${esc(s.pix.nome)}</b>. Se aparecer, está tudo certo (pode pagar ou cancelar).</p>${pixBox(r.qr,{id:"pt"})}</div>`;
+    $("pt-copy").onclick=()=>copyTxt(r.qr,$("pt-code"))}catch(e){toast(e.message)}};
+  const off=$("px-off"); if(off) off.onclick=async()=>{if(!off.dataset.sure){off.dataset.sure=1;off.textContent="Toque de novo para remover";return}if(await put({pix:{modo:"mp",tipo:"",chave:"",nome:"",cidade:""}})) admPay()};
+  const mpf=$("mpf"); if(mpf) mpf.onsubmit=async e=>{e.preventDefault();$("mp-err").textContent="";const b=mpf.querySelector("button");b.disabled=true;b.textContent="Conectando…";
+    try{await api("/api/admin/mp",{method:"POST",body:{token:val("mp-tk")}});await loadCatalog();toast("Mercado Pago conectado ✓");admPay()}catch(err){$("mp-err").textContent=err.message}finally{b.disabled=false;b.textContent="Conectar Mercado Pago"}};
+  const mpo=$("mp-off"); if(mpo) mpo.onclick=async()=>{if(!mpo.dataset.sure){mpo.dataset.sure=1;mpo.textContent="Toque de novo para desconectar";return}
+    try{await api("/api/admin/mp",{method:"POST",body:{token:""}});await loadCatalog();admPay()}catch(e){toast(e.message)}};
+  $("payopt").onchange=e=>{if(e.target.name==="pxm") put({pix:{...s.pix,modo:e.target.value}}).then(()=>admPay());
+    if(e.target.id==="po-card") put({cartao:e.target.checked}); if(e.target.id==="po-din") put({aceitaNaEntrega:e.target.checked})};
+  $("nt-on").onclick=async()=>{if(!window.Notification){toast("Este aparelho não aceita notificações do navegador.");return}
+    const r=await Notification.requestPermission(); toast(r==="granted"?"Notificações ativadas ✓ Deixe o painel aberto.":"Notificações bloqueadas no navegador.")};
+  const tgf=$("tgf"); if(tgf) tgf.onsubmit=async e=>{e.preventDefault();$("tg-err").textContent="";const b=tgf.querySelector("button");b.disabled=true;
+    try{const r=await api("/api/admin/telegram",{method:"POST",body:{token:val("tg-tk")}});toast("Telegram conectado ✓");admPay()}catch(err){$("tg-err").textContent=err.message}finally{b.disabled=false}};
+  const tgo=$("tg-off"); if(tgo) tgo.onclick=async()=>{try{await api("/api/admin/telegram",{method:"POST",body:{acao:"desligar"}});admPay()}catch(e){toast(e.message)}};
+}
+
+/* ---- Loja ---- */
+async function admStore(){
+  let s; try{s=await api("/api/admin/settings")}catch(e){$("adm-body").innerHTML=errBox(e);return}
+  const av=[...s.avisos,"","",""].slice(0,3);
   $("adm-body").innerHTML=`<form class="form" id="cfg">
-    <label for="s-wa">WhatsApp da loja</label><input id="s-wa" inputmode="tel" value="${esc(s.whatsapp)}" placeholder="5511900000000"><p class="help">Com DDI 55 e DDD, só números. É para onde vão os pedidos e as dúvidas.</p>
+    <label for="s-wa">WhatsApp da loja</label><input id="s-wa" inputmode="tel" value="${esc(s.whatsapp)}" placeholder="5511900000000"><p class="help">Com 55 e DDD, só números. Para onde vão os pedidos e as dúvidas das clientes.</p>
     <label for="s-ig">Instagram</label><input id="s-ig" value="${esc(s.instagram)}">
     <div class="row2"><div><label for="s-fr">Frete fixo (R$)</label><input id="s-fr" type="number" step="0.01" min="0" value="${s.frete}"></div>
     <div><label for="s-fg">Frete grátis acima de (R$)</label><input id="s-fg" type="number" step="0.01" min="0" value="${s.freteGratis}"></div></div>
     <p class="help">Use 0 em “frete grátis acima de” para desligar.</p>
     <label for="s-ret">Texto da retirada no local</label><textarea id="s-ret">${esc(s.retirada)}</textarea>
-    <label for="s-pix">Chave Pix</label><input id="s-pix" value="${esc(s.pix)}" placeholder="CNPJ, e-mail, telefone ou chave aleatória"><p class="help">Na versão real, o Pix é gerado pelo intermediador de pagamento.</p>
-    <label for="s-pw">Senha do painel</label><input id="s-pw" type="text" value="${esc(s.senha)}">
-    <div class="row-actions"><button class="btn">Salvar</button><button type="button" class="btn alt" id="reset">Restaurar dados de exemplo</button></div></form>`;
-  $("cfg").onsubmit=e=>{e.preventDefault();Object.assign(DB.settings,{whatsapp:digits(val("s-wa")),instagram:val("s-ig").replace("@",""),frete:+val("s-fr")||0,freteGratis:+val("s-fg")||0,retirada:val("s-ret"),pix:val("s-pix"),senha:val("s-pw")||"patty123"});saveDB();applySettings();toast("Configurações salvas ✓")};
-  $("reset").onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent="Toque de novo para apagar tudo";return}
-    DB=seed();saveDB();LS.set("psm-meus",[]);renderStore();applySettings();toast("Dados de exemplo restaurados");renderAdmin()};
+    <label>Avisos da faixa rosa no topo do site</label>${av.map((a,i)=>`<input id="s-av${i}" value="${esc(a)}" placeholder="Aviso ${i+1} (opcional)" maxlength="80" style="margin-top:6px">`).join("")}
+    <p class="help">Ex.: “Frete grátis acima de R$ 200”. Deixe em branco para não mostrar.</p>
+    <div class="row-actions"><button class="btn">Salvar</button>${CAT.demo?'<button type="button" class="btn alt" id="reset">Restaurar dados de exemplo</button>':""}</div></form>`;
+  $("cfg").onsubmit=async e=>{e.preventDefault();
+    try{await api("/api/admin/settings",{method:"PUT",body:{whatsapp:val("s-wa"),instagram:val("s-ig"),frete:+val("s-fr"),freteGratis:+val("s-fg"),retirada:val("s-ret"),avisos:[0,1,2].map(i=>val("s-av"+i))}});
+      await loadCatalog();toast("Configurações salvas ✓")}catch(err){toast(err.message)}};
+  const rs=$("reset"); if(rs) rs.onclick=async()=>{if(!rs.dataset.sure){rs.dataset.sure=1;rs.textContent="Toque de novo para apagar tudo";return}
+    window.DEMO_RESET();LS.set("psm-meus",[]);cart=[];saveCart();await loadCatalog();toast("Dados de exemplo restaurados");renderAdmin()};
 }
 
 /* ============ Geral ============ */
 function applySettings(){
   document.querySelectorAll(".js-order").forEach(a=>{a.href=lojaLink("Olá! Vim pelo site e quero tirar uma dúvida.");a.target="_blank";a.rel="noopener"});
-  const igf=$("ig-foot"); igf.href="https://instagram.com/"+S().instagram; igf.textContent="@"+S().instagram; igf.target="_blank"; igf.rel="noopener";
+  const igf=$("ig-foot"); igf.href="https://instagram.com/"+(S().instagram||""); igf.textContent="@"+(S().instagram||""); igf.target="_blank"; igf.rel="noopener";
+  const d=$("demo");
+  if(CAT.demo){d.innerHTML='Modo demonstração: pagamentos simulados e pedidos salvos só neste aparelho. <a href="#painel">Abrir painel da loja</a>';d.hidden=false}
+  else d.hidden=CAT.modo!=="teste";
+  const av=(S().avisos||[]).filter(Boolean), tb=document.querySelector(".topbar");
+  tb.hidden=!av.length; tb.innerHTML=av.map((a,i)=>`<span${i?"":' class="on"'}>${esc(a)}</span>`).join("");
+}
+async function loadCatalog(){
+  try{CAT=await api("/api/catalog")}catch(e){toast("Não conseguimos carregar a loja. Tente de novo.");return}
+  P=Object.fromEntries(CAT.products.map(p=>[p.id,p]));
+  applySettings(); renderStore(); renderCart(); syncCo();
 }
 document.addEventListener("click",e=>{
   const a=e.target.closest("[data-add]"); if(a){openPick(a.dataset.add);return}
@@ -1098,19 +1371,26 @@ document.addEventListener("click",e=>{
   const d=e.target.closest("[data-dq]"); if(d){const l=cart[+d.dataset.dq];l.q=Math.max(1,Math.min(20,l.q+ +d.dataset.d));saveCart();renderCart();return}
   const z=e.target.closest(".zoom"); if(z) openLb(+z.dataset.i);
 });
-for(const id of ["pick","cart","checkout","paydlg","odlg"]) $(id).addEventListener("click",e=>{if(e.target.id===id)e.target.close()});
+// Fecha a janela só com um toque de verdade fora dela (não ao selecionar ou copiar texto).
+// A janela do Pix e as de edição não fecham assim: só no × para não perder o código nem o que foi digitado.
+for(const id of ["pick","cart","checkout","odlg"]){
+  const dlg=$(id); let downOut=false;
+  const outside=e=>{if(e.target!==dlg)return false;const r=dlg.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
+  dlg.addEventListener("pointerdown",e=>{downOut=outside(e)});
+  dlg.addEventListener("click",e=>{if(downOut&&outside(e))dlg.close();downOut=false});
+}
+$("paydlg").addEventListener("cancel",e=>{e.preventDefault()}); // tecla Esc não fecha o Pix sem querer
 
 function route(){
   const h=location.hash.slice(1);
   const v=h==="painel"?"admin":h==="acompanhar"?"track":"store";
   const was=document.body.dataset.view; document.body.dataset.view=v;
-  if(v==="admin") renderAdmin();
+  if(v==="admin"&&was!=="admin") renderAdmin();
   if(v==="track") trackStart();
   if(v!==was&&v!=="store") window.scrollTo(0,0);
   if(v==="store"&&was!=="store"&&h){const t=document.getElementById(h); if(t) setTimeout(()=>t.scrollIntoView(),0)}
 }
 window.addEventListener("hashchange",route);
-window.addEventListener("storage",e=>{if(e.key===DBKEY){DB=LS.get(DBKEY,DB);if(document.body.dataset.view==="admin")renderAdmin()}});
 
 /* fotos ampliadas */
 const lb=$("lb"), lbImg=$("lb-img"); let cur=-1;
@@ -1123,8 +1403,16 @@ $("lb-next").onclick=()=>show(cur+1);
 lb.addEventListener("click",e=>{if(e.target===lb) lb.close()});
 lb.addEventListener("keydown",e=>{if(cur<0)return; if(e.key==="ArrowLeft")show(cur-1); if(e.key==="ArrowRight")show(cur+1)});
 
-saveDB(); applySettings(); renderStore(); renderCart(); syncCo(); route();
+// volta do Mercado Pago (cartão): /?pedido=1005&t=4321#acompanhar
+function start(){
+  const qs=new URLSearchParams(location.search);
+  route();
+  loadCatalog().then(()=>{ if(document.body.dataset.view==="admin") renderAdmin(); if(document.body.dataset.view==="track"&&!$("t-out").innerHTML.includes("order")) {$("t-out").innerHTML="";trackStart()}
+    if(qs.get("pedido")){ $("t-num").value=digits(qs.get("pedido")); $("t-tel").value=digits(qs.get("t")); trackBanner=""; fetchTrack(); history.replaceState(null,"",location.pathname+"#acompanhar") } });
+}
+if(window.DEMO) window.startApp=start; else start();
 }
 </script>
+<script type="module" src="js/demo.js"></script>
 </body>
 </html>

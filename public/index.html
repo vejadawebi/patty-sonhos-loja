@@ -449,6 +449,9 @@ body[data-view=track] #v-track, body[data-view=admin] #v-admin{display:block}
 body[data-view=admin] .bar, body[data-view=admin] .fab{display:none!important}
 .back{display:inline-flex;align-items:center;gap:6px;font-weight:800;text-decoration:none;color:var(--pink);margin-bottom:14px;min-height:44px}
 
+.vit-only{display:none}
+html.vitrine .no-vit{display:none!important}
+html.vitrine .vit-only{display:inline}
 /* acompanhar */
 .trackform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;max-width:640px;margin:18px 0 26px}
 .trackform label{display:block;font-weight:800;margin-bottom:6px}
@@ -540,7 +543,7 @@ body[data-view=admin] .bar, body[data-view=admin] .fab{display:none!important}
     <div class="top">
       <a class="brand" href="#inicio" aria-label="Patty Sonhos Moda, início"><img src="img/logo.png" alt=""><span><b>Patty Sonhos <em>Moda</em></b><small>Pijamas &amp; moda noite</small></span></a>
       <form class="search" id="search" role="search"><input id="q" type="search" placeholder="O que você procura? Ex.: ursinho, floral" aria-label="Buscar pijamas" autocomplete="off"><button class="sbtn" type="submit" aria-label="Buscar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
-      <a class="bagbtn alt-link" href="#acompanhar" style="background:var(--soft);color:var(--ink)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="lbl">Meu pedido</span></a>
+      <a class="bagbtn alt-link no-vit" href="#acompanhar" style="background:var(--soft);color:var(--ink)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="lbl">Meu pedido</span></a>
       <button class="bagbtn open-cart" aria-label="Abrir sacola"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="lbl">Sacola</span><i class="count"></i></button>
     </div>
     <nav class="menu" aria-label="Categorias">
@@ -563,7 +566,7 @@ body[data-view=admin] .bar, body[data-view=admin] .fab{display:none!important}
       <span class="script">Noites mais leves</span>
       <h1>Pijamas que abraçam o seu descanso</h1>
       <p>Baby doll, conjuntos femininos, masculinos e kids com estampas fofas e tecido macio. Compre pelo site e pague no Pix ou cartão.</p>
-      <div class="ctas"><a class="btn" href="#babydoll">Ver coleção</a><a class="btn alt" href="#acompanhar">Meu pedido</a></div>
+      <div class="ctas"><a class="btn" href="#babydoll">Ver coleção</a><a class="btn alt no-vit" href="#acompanhar">Meu pedido</a></div>
     </div>
     <div class="pic"><img class="main" src="img/hero.webp" alt="Sete modelos vestindo baby dolls estampados lado a lado"></div>
     </article>
@@ -669,7 +672,7 @@ body[data-view=admin] .bar, body[data-view=admin] .fab{display:none!important}
     <div><div class="fb"><img src="img/logo.png" alt=""><span><b>Patty Sonhos</b>Moda · pijamas &amp; moda noite</span></div>
       <p>Pijamas com estampas fofas e tecido macio para toda a família.</p></div>
     <div><h3>Loja</h3><ul><li><a href="#babydoll">Baby doll</a></li><li><a href="#feminino">Feminino</a></li><li><a href="#masculino">Masculino</a></li><li><a href="#kids">Kids</a></li><li><a href="#destaques">Destaques</a></li></ul></div>
-    <div><h3>Ajuda</h3><ul><li><a href="#acompanhar">Acompanhar pedido</a></li><li><a class="js-order" href="#contato">Fale com a loja</a></li><li><a id="ig-foot" href="#contato">@pattysonhosmoda</a></li></ul></div>
+    <div><h3>Ajuda</h3><ul><li class="no-vit"><a href="#acompanhar">Acompanhar pedido</a></li><li><a class="js-order" href="#contato">Fale com a loja</a></li><li><a id="ig-foot" href="#contato">@pattysonhosmoda</a></li></ul></div>
     <div><h3>Formas de pagamento</h3><div class="pay"><span>Pix</span><span>Crédito</span><span>Débito</span><span>Na entrega</span></div></div>
   </div>
   <div class="wrap bottom"><span>© Patty Sonhos Moda</span><span>Compra segura</span></div>
@@ -726,7 +729,7 @@ body[data-view=admin] .bar, body[data-view=admin] .fab{display:none!important}
       </div>
       <p class="hint" id="pickup-hint" hidden></p>
     </fieldset>
-    <fieldset><legend>3. Pagamento</legend>
+    <fieldset><legend>3. <span class="no-vit">Pagamento</span><span class="vit-only">Como prefere pagar?</span></legend>
       <div class="opts three" id="pay">
         <label><input type="radio" name="pay" value="pix"><span>Pix<small>Aprovação na hora</small></span></label>
         <label><input type="radio" name="pay" value="cartao"><span>Cartão<small>Crédito ou débito</small></span></label>
@@ -735,9 +738,9 @@ body[data-view=admin] .bar, body[data-view=admin] .fab{display:none!important}
       <p class="ferr" data-for="pay"></p>
       <div id="email-box" hidden><label for="c-email">E-mail para o comprovante do Pix</label><input id="c-email" type="email" autocomplete="email" placeholder="voce@email.com"><p class="ferr" data-for="email"></p></div>
     </fieldset>
-    <fieldset><legend>4. Cupom e observações <span class="opt">(opcional)</span></legend>
-      <div class="row2"><input id="c-cupom" placeholder="Cupom de desconto" autocapitalize="characters"><button type="button" class="btn alt" id="cupom-ok">Aplicar</button></div>
-      <p class="ferr" data-for="cupom"></p>
+    <fieldset><legend>4. <span class="no-vit">Cupom e observações</span><span class="vit-only">Observações</span> <span class="opt">(opcional)</span></legend>
+      <div class="row2 no-vit"><input id="c-cupom" placeholder="Cupom de desconto" autocapitalize="characters"><button type="button" class="btn alt" id="cupom-ok">Aplicar</button></div>
+      <p class="ferr no-vit" data-for="cupom"></p>
       <textarea id="c-obs" placeholder="Preferência de horário, presente, etc." style="margin-top:10px"></textarea>
     </fieldset>
     <div id="co-sum"></div>
@@ -943,7 +946,8 @@ const radio=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value|
 const FIELDS=["c-name","c-tel","c-email","a-cep","a-num","a-rua","a-comp","a-bairro","a-cidade"];
 const saved=LS.get("psm-dados",{}); FIELDS.forEach(id=>{if(saved[id])$(id).value=saved[id]});
 if(saved.ship){const r=document.querySelector(`input[name=ship][value="${saved.ship}"]`);if(r)r.checked=true}
-const needEmail=()=>radio("pay")==="pix"&&PG().pix==="mp";
+const VIT=!!window.VITRINE; document.documentElement.classList.toggle("vitrine",VIT);
+const needEmail=()=>!VIT&&radio("pay")==="pix"&&PG().pix==="mp";
 function syncCo(){
   const ship=radio("ship");
   $("addr").hidden=ship!=="entrega"; $("pickup-hint").hidden=ship!=="retirada"; $("pickup-hint").textContent=S().retirada||"";
@@ -951,9 +955,10 @@ function syncCo(){
   const lab=v=>document.querySelector(`#pay input[value=${v}]`).closest("label");
   const din=lab("dinheiro"), card=lab("cartao");
   din.hidden=!S().aceitaNaEntrega; din.querySelector("span").firstChild.textContent=ship==="retirada"?"Na retirada":"Na entrega";
-  card.hidden=!PG().cartao;
+  card.hidden=!VIT&&!PG().cartao;
   for(const l of [din,card]) if(l.hidden&&l.querySelector("input").checked) l.querySelector("input").checked=false;
-  lab("pix").querySelector("small").textContent=PG().pix==="chave"?"QR Code ou copia e cola":"Aprovação na hora";
+  lab("pix").querySelector("small").textContent=VIT?"A loja envia a chave":PG().pix==="chave"?"QR Code ou copia e cola":"Aprovação na hora";
+  if(VIT) card.querySelector("small").textContent="Link ou maquininha";
   $("pay").classList.toggle("three",!din.hidden&&!card.hidden);
   const pay=radio("pay");
   $("email-box").hidden=!needEmail();
@@ -961,7 +966,7 @@ function syncCo(){
   const cp=document.querySelector('[data-for="cupom"]');
   if(coupon&&!t.cupomOk) cp.textContent=`O cupom ${coupon.code} vale para compras a partir de ${brl(coupon.min)}.`;
   $("co-sum").innerHTML=sumHTML(t,ship||null,coupon?.code);
-  $("place").textContent=pay==="dinheiro"?"Confirmar pedido · "+brl(t.total):pay==="cartao"?"Pagar com cartão · "+brl(t.total):"Ir para o pagamento · "+brl(t.total);
+  $("place").textContent=VIT?"Enviar pedido pelo WhatsApp · "+brl(t.total):pay==="dinheiro"?"Confirmar pedido · "+brl(t.total):pay==="cartao"?"Pagar com cartão · "+brl(t.total):"Ir para o pagamento · "+brl(t.total);
 }
 $("co-form").addEventListener("input",e=>{e.target.classList.remove("bad");syncCo()});
 $("co-form").addEventListener("change",syncCo);
@@ -988,6 +993,7 @@ function check(){
 $("co-form").addEventListener("submit",async e=>{
   e.preventDefault(); if(!cart.length||!check()){toast("Faltam alguns dados");return}
   const sv={};FIELDS.forEach(id=>sv[id]=val(id));sv.ship=radio("ship");LS.set("psm-dados",sv);
+  if(VIT){sendWhats();return}
   const btn=$("place"); btn.disabled=true; const old=btn.textContent; btn.textContent="Enviando pedido…";
   try{
     const r=await api("/api/orders",{method:"POST",body:{nome:val("c-name"),tel:val("c-tel"),email:val("c-email"),ship:radio("ship"),pay:radio("pay"),
@@ -998,6 +1004,24 @@ $("co-form").addEventListener("submit",async e=>{
   }catch(err){toast(err.message);await loadCatalog()}
   finally{btn.disabled=false;btn.textContent=old}
 });
+
+/* ============ Vitrine: pedido pronto no WhatsApp ============ */
+function sendWhats(){
+  const ship=radio("ship"), pay=radio("pay"), t=totals(ship);
+  const end=[[val("a-rua"),val("a-num")].filter(Boolean).join(", "),val("a-comp"),val("a-bairro"),val("a-cidade"),val("a-cep")&&"CEP "+val("a-cep")].filter(Boolean).join(" – ");
+  const txt=["*Novo pedido – Patty Sonhos Moda*","",...cart.map(l=>{const p=P[l.id];return `• ${p.name} – Tam. ${l.s} – ${l.q} un. – ${brl(p.price*l.q)}`}),"",
+    `Subtotal: ${brl(t.sub)}`,`Frete: ${ship==="retirada"?"Retirada no local":t.frete?brl(t.frete):"Grátis"}`,`*Total: ${brl(t.total)}*`,"",
+    `*Nome:* ${val("c-name")}`,`*WhatsApp:* ${val("c-tel")}`,`*Pagamento:* ${({pix:"Pix",cartao:"Cartão",dinheiro:ship==="retirada"?"Na retirada":"Na entrega"})[pay]}`,
+    `*Entrega:* ${ship==="retirada"?"Vou retirar no local":end}`,val("c-obs")?`*Obs.:* ${val("c-obs")}`:null].filter(x=>x!==null).join("\n");
+  const url=lojaLink(txt);
+  window.open(url,"_blank","noopener");
+  cart=[]; $("c-obs").value=""; saveCart(); renderCart(); renderStore(); $("checkout").close();
+  $("pay-out").innerHTML=`<h3 id="pay-t">Pedido pronto! 💗</h3><div class="big">${brl(t.total)}</div>
+    <p>Abrimos o WhatsApp da loja com o seu pedido já escrito. É só tocar em <b>enviar</b> por lá.</p>
+    <p class="hint">O WhatsApp não abriu? Toque no botão abaixo.</p>
+    <div class="go stack"><a class="btn wa" target="_blank" rel="noopener" href="${esc(url)}">${waIcon}Abrir o WhatsApp</a><button class="btn alt" type="button" data-close>Continuar vendo a loja</button></div>`;
+  $("paydlg").showModal();
+}
 
 /* ============ Pagamento ============ */
 let poll=null;
@@ -1390,7 +1414,8 @@ function applySettings(){
   document.querySelectorAll(".js-order").forEach(a=>{a.href=lojaLink("Olá! Vim pelo site e quero tirar uma dúvida.");a.target="_blank";a.rel="noopener"});
   const igf=$("ig-foot"); igf.href="https://instagram.com/"+(S().instagram||""); igf.textContent="@"+(S().instagram||""); igf.target="_blank"; igf.rel="noopener";
   const d=$("demo");
-  if(CAT.demo){d.innerHTML=window.SEM_PAINEL?'Site de demonstração: os pagamentos são simulados, nenhum valor é cobrado.':'Modo demonstração: pagamentos simulados e pedidos salvos só neste aparelho. <a href="#painel">Abrir painel da loja</a>';d.hidden=false}
+  if(VIT){d.hidden=true}
+  else if(CAT.demo){d.innerHTML=window.SEM_PAINEL?'Site de demonstração: os pagamentos são simulados, nenhum valor é cobrado.':'Modo demonstração: pagamentos simulados e pedidos salvos só neste aparelho. <a href="#painel">Abrir painel da loja</a>';d.hidden=false}
   else d.hidden=CAT.modo!=="teste";
   const av=(S().avisos||[]).filter(Boolean), tb=document.querySelector(".topbar");
   tb.hidden=!av.length; tb.innerHTML=av.map((a,i)=>`<span${i?"":' class="on"'}>${esc(a)}</span>`).join("");
@@ -1420,7 +1445,7 @@ $("paydlg").addEventListener("cancel",e=>{e.preventDefault()}); // tecla Esc nã
 
 function route(){
   const h=location.hash.slice(1);
-  const v=h==="painel"&&!window.SEM_PAINEL?"admin":h==="acompanhar"?"track":"store";
+  const v=h==="painel"&&!window.SEM_PAINEL?"admin":h==="acompanhar"&&!VIT?"track":"store";
   const was=document.body.dataset.view; document.body.dataset.view=v;
   if(v==="admin"&&was!=="admin") renderAdmin();
   if(v==="track") trackStart();

@@ -143,6 +143,6 @@ export function pixPayload({ chave, nome, cidade, valor, txid, msg }) {
 /* ---------------- visão pública ---------------- */
 export function publicSettings(s, modes) {
   return { whatsapp: s.whatsapp, instagram: s.instagram, frete: s.frete, freteGratis: s.freteGratis, retirada: s.retirada,
-    aceitaNaEntrega: s.aceitaNaEntrega, avisos: s.avisos, pagamentos: { pix: modes.pix, cartao: modes.cartao } };
+    aceitaNaEntrega: s.aceitaNaEntrega, avisos: s.avisos, guardarDados: s.guardarDados, pagamentos: { pix: modes.pix, cartao: modes.cartao } };
 }
 export { CATS };

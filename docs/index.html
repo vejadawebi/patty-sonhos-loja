@@ -452,6 +452,7 @@ body[data-view=admin] .bar, body[data-view=admin] .fab{display:none!important}
 .vit-only{display:none}
 html.vitrine .no-vit{display:none!important}
 html.vitrine .vit-only{display:inline}
+.privtxt h4{margin:16px 0 4px;font-size:15px}.privtxt p{margin:0 0 6px;color:var(--mute);line-height:1.55}.privtxt a{color:inherit;text-decoration:underline}
 /* acompanhar */
 .trackform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;max-width:640px;margin:18px 0 26px}
 .trackform label{display:block;font-weight:800;margin-bottom:6px}
@@ -673,7 +674,7 @@ html.vitrine .vit-only{display:inline}
     <div><div class="fb"><img src="img/logo.png" alt=""><span><b>Patty Sonhos</b>Moda · pijamas &amp; moda noite</span></div>
       <p>Pijamas com estampas fofas e tecido macio para toda a família.</p></div>
     <div><h3>Loja</h3><ul><li><a href="#babydoll">Baby doll</a></li><li><a href="#feminino">Feminino</a></li><li><a href="#masculino">Masculino</a></li><li><a href="#kids">Kids</a></li><li><a href="#destaques">Destaques</a></li></ul></div>
-    <div><h3>Ajuda</h3><ul><li class="no-vit"><a href="#acompanhar">Acompanhar pedido</a></li><li><a class="js-order" href="#contato">Fale com a loja</a></li><li><a id="ig-foot" href="#contato">@pattysonhosmoda</a></li></ul></div>
+    <div><h3>Ajuda</h3><ul><li class="no-vit"><a href="#acompanhar">Acompanhar pedido</a></li><li><a class="js-order" href="#contato">Fale com a loja</a></li><li><a id="ig-foot" href="#contato">@pattysonhosmoda</a></li><li><a href="#" data-priv>Política de privacidade</a></li></ul></div>
     <div><h3>Formas de pagamento</h3><div class="pay"><span>Pix</span><span>Crédito</span><span>Débito</span><span>Na entrega</span></div></div>
   </div>
   <div class="wrap bottom"><span>© Patty Sonhos Moda</span><span>Compra segura</span></div>
@@ -745,6 +746,7 @@ html.vitrine .vit-only{display:inline}
       <textarea id="c-obs" placeholder="Preferência de horário, presente, etc." style="margin-top:10px"></textarea>
     </fieldset>
     <div id="co-sum"></div>
+    <p class="help" style="margin:10px 0 0">Seus dados são usados só para entregar e falar sobre este pedido. <a href="#" data-priv>Política de privacidade</a></p>
     <div class="go"><button class="btn" id="place" type="submit">Confirmar pedido</button></div>
   </form>
 </dialog>
@@ -752,6 +754,11 @@ html.vitrine .vit-only{display:inline}
 <dialog class="sheet" id="paydlg" aria-labelledby="pay-t">
   <button class="x" data-close aria-label="Fechar">×</button>
   <div id="pay-out" class="paybox"></div>
+</dialog>
+
+<dialog class="sheet" id="privdlg" aria-labelledby="priv-t" style="width:min(94vw,620px)">
+  <button class="x" data-close aria-label="Fechar">×</button>
+  <div id="priv-out"></div>
 </dialog>
 
 <dialog class="sheet" id="edlg" aria-labelledby="ed-t" style="width:min(94vw,620px)">
@@ -1130,11 +1137,12 @@ function renderAdmin(){
     ADM.innerHTML=`<a class="back" href="#inicio">‹ Voltar para a loja</a><form class="login" id="login"><img src="img/logo.png" alt=""><h2>Painel da loja</h2>
       <input id="pw" type="password" autocomplete="current-password" placeholder="Senha do painel" aria-label="Senha do painel">
       <p class="ferr" id="pw-err"></p><button class="btn">Entrar</button>${CAT.demo?'<p class="hint">Na demonstração, a senha é <b>patty123</b>.</p>':""}</form>`;
-    $("login").onsubmit=async e=>{e.preventDefault();try{const r=await api("/api/admin/login",{method:"POST",body:{senha:$("pw").value}});SS.set("psm-tk",r.token);admin.on=true;renderAdmin()}catch(err){$("pw-err").textContent=err.message}};
+    $("login").onsubmit=async e=>{e.preventDefault();try{const r=await api("/api/admin/login",{method:"POST",body:{senha:$("pw").value}});SS.set("psm-tk",r.token);SS.set("psm-fraca",r.fraca&&!CAT.demo?1:null);admin.on=true;renderAdmin()}catch(err){$("pw-err").textContent=err.message}};
     return;
   }
   ADM.innerHTML=`<div class="adm-top"><div><a class="back" href="#inicio" style="margin:0">‹ Ver loja</a><h2>Painel da loja</h2></div><button class="btn alt small" id="logout">Sair</button></div>
-    <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${admin.tab===k}">${l}</button>`).join("")}</div><div id="adm-body"><p class="hint">Carregando…</p></div>`;
+    <div class="tabs" role="tablist">${TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${admin.tab===k}">${l}</button>`).join("")}</div>${SS.get("psm-fraca")?`<div class="alert"><b>Sua senha do painel é fraca</b>Qualquer pessoa que adivinhar entra no painel e vê os dados das clientes. Troque agora em <b>Loja → Senha do painel</b>.<button class="btn small" type="button" id="go-senha">Trocar a senha</button></div>`:""}<div id="adm-body"><p class="hint">Carregando…</p></div>`;
+  const gs=$("go-senha"); if(gs) gs.onclick=()=>{admin.tab="loja";renderAdmin();setTimeout(()=>$("senha")?.scrollIntoView({behavior:"smooth"}),300)};
   $("logout").onclick=()=>{SS.set("psm-tk",null);admin.on=false;renderAdmin()};
   ({pedidos:admOrders,produtos:admProducts,cupons:admCoupons,pagamentos:admPay,loja:admStore})[admin.tab]();
 }
@@ -1155,13 +1163,22 @@ async function admOrders(quiet){
   const draw=()=>{const list=admin.orders.filter(o=>admin.filter==="todos"||o.status===admin.filter);
     $("adm-body").innerHTML=`<div class="kpis"><div><b>${k.hoje||0}</b><small>Pedidos hoje</small></div><div class="${k.aguardando?"hot":""}"><b>${k.aguardando||0}</b><small>Aguardando pagamento</small></div>
       <div class="${k.separar?"hot":""}"><b>${k.separar||0}</b><small>Para separar ou enviar</small></div><div><b>${brl(k.mes||0)}</b><small>Vendido no mês</small></div></div>
-      <div class="filters">${F.map(([f,l])=>`<button data-f="${f}" aria-pressed="${admin.filter===f}">${l}</button>`).join("")}<button data-reload>Atualizar</button></div>
+      <div class="filters">${F.map(([f,l])=>`<button data-f="${f}" aria-pressed="${admin.filter===f}">${l}</button>`).join("")}<button data-reload>Atualizar</button><button data-csv>⬇ Baixar planilha</button></div>
       <p class="help" style="margin:0 0 10px">A lista atualiza sozinha a cada 30 segundos e toca um aviso quando chega pedido novo.</p>
       <div class="olist">${list.length?list.map(o=>{const n=o.items.reduce((a,l)=>a+l.q,0);return `<button class="orow" data-o="${o.num}"><span class="n">#${o.num}</span><span><b>${esc(o.cliente.nome)}</b><small>${fmtDate(o.created)} · ${n} ${n>1?"peças":"peça"} · ${o.ship.tipo==="retirada"?"Retirada":"Entrega"} · ${esc(payName(o))}${o.pix?.chave?" (chave)":""}</small></span><span class="t">${brl(o.total)}</span><span class="pill s-${o.status}">${esc(stLabel(o,o.status))}</span></button>`}).join(""):`<div class="emptybox">Nenhum pedido aqui.</div>`}</div>`;};
   draw();
   $("adm-body").onclick=e=>{const f=e.target.closest("[data-f]");if(f){admin.filter=f.dataset.f;draw();return}
     if(e.target.closest("[data-reload]")){admOrders();return}
+    if(e.target.closest("[data-csv]")){baixarPlanilha();return}
     const r=e.target.closest("[data-o]");if(r) openOrder(admin.orders.find(o=>o.num===+r.dataset.o))};
+}
+async function baixarPlanilha(){
+  try{const init={headers:{authorization:"Bearer "+SS.get("psm-tk")}};
+    const r=window.LOCAL_API?await window.LOCAL_API("/api/admin/planilha",init):await fetch("/api/admin/planilha",init);
+    if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.error||"Não foi possível gerar a planilha.")}
+    const name=(r.headers.get("content-disposition")||"").match(/filename="([^"]+)"/)?.[1]||"pedidos.csv";
+    const a=document.createElement("a");a.href=URL.createObjectURL(await r.blob());a.download=name;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast("Planilha baixada ✓ Abra no Excel ou no Google Planilhas")}catch(e){toast(e.message)}
 }
 setInterval(()=>{if(admin.on&&document.body.dataset.view==="admin"&&!document.hidden) admOrders(true)},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden) document.title=document.title.replace(/^\(novo pedido\) /,"")});
@@ -1177,14 +1194,16 @@ function openOrder(o){
     ${itemsHTML(o)}${sumHTML(o,o.ship.tipo,o.cupom)}
     <div class="kv"><div><small>Cliente</small>${esc(o.cliente.nome)}<br>${esc(o.cliente.tel)}${o.cliente.email?`<br>${esc(o.cliente.email)}`:""}</div><div><small>Pagamento</small>${esc(payName(o))}${o.pix?.chave?" direto na chave":""}${o.mp_id?`<br><small>Mercado Pago: ${esc(o.mp_id)}</small>`:""}</div>
     <div style="grid-column:1/-1"><small>${o.ship.tipo==="retirada"?"Retirada no local":"Endereço de entrega"}</small>${esc(o.ship.tipo==="retirada"?"Cliente vai retirar":o.ship.end)}</div>${o.obs?`<div style="grid-column:1/-1"><small>Observações da cliente</small>${esc(o.obs)}</div>`:""}</div>
-    <label for="od-nota">Anotação interna (só você vê)</label><textarea id="od-nota" placeholder="Ex.: separar embalagem de presente">${esc(o.nota||"")}</textarea>
-    <div class="row-actions"><a class="btn wa" target="_blank" rel="noopener" href="${wa((o.cliente.tel.length<=11?"55":"")+o.cliente.tel,msg)}">${waIcon}Avisar cliente no WhatsApp</a></div>`;
+    ${o.anon?`<p class="help">Os dados pessoais deste pedido foram apagados em ${fmtDate(o.anon)} (privacidade).</p>`:`<label for="od-nota">Anotação interna (só você vê)</label><textarea id="od-nota" placeholder="Ex.: separar embalagem de presente">${esc(o.nota||"")}</textarea>`}
+    <div class="row-actions">${o.cliente.tel?`<a class="btn wa" target="_blank" rel="noopener" href="${wa((o.cliente.tel.length<=11?"55":"")+o.cliente.tel,msg)}">${waIcon}Avisar cliente no WhatsApp</a>`:""}
+      ${o.anon?"":`<button class="btn alt small danger" type="button" id="od-anon">Apagar dados da cliente</button>`}</div>`;
   const patch=async body=>{try{const n=await api(`/api/admin/orders/${o.num}`,{method:"PATCH",body});const i=admin.orders.findIndex(x=>x.num===o.num);admin.orders[i]={...admin.orders[i],...n};toast("Salvo ✓");openOrder(admin.orders[i]);admOrders()}catch(e){toast(e.message)}};
   $("od-out").onclick=e=>{const b=e.target.closest("[data-st]");if(!b)return;
     if(b.dataset.st==="cancelado"&&o.status!=="cancelado"&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Toque de novo para cancelar";return}
     patch({status:b.dataset.st})};
   const r=$("od-rast"); if(r) r.onchange=()=>patch({rastreio:r.value.trim()});
-  $("od-nota").onchange=e=>patch({nota:e.target.value.trim()});
+  const nt=$("od-nota"); if(nt) nt.onchange=e=>patch({nota:e.target.value.trim()});
+  const an=$("od-anon"); if(an) an.onclick=()=>{if(!an.dataset.sure){an.dataset.sure=1;an.textContent="Toque de novo: apaga nome, telefone e endereço deste pedido";return} patch({apagarDados:true})};
   if(!$("odlg").open) $("odlg").showModal();
 }
 
@@ -1402,13 +1421,51 @@ async function admStore(){
     <label for="s-ret">Texto da retirada no local</label><textarea id="s-ret">${esc(s.retirada)}</textarea>
     <label>Avisos da faixa rosa no topo do site</label>${av.map((a,i)=>`<input id="s-av${i}" value="${esc(a)}" placeholder="Aviso ${i+1} (opcional)" maxlength="80" style="margin-top:6px">`).join("")}
     <p class="help">Ex.: “Frete grátis acima de R$ 200”. Deixe em branco para não mostrar.</p>
-    <div class="row-actions"><button class="btn">Salvar</button>${CAT.demo?'<button type="button" class="btn alt" id="reset">Restaurar dados de exemplo</button>':""}</div></form>`;
+    <label for="s-gd">Apagar dados pessoais dos pedidos depois de</label><select id="s-gd">${[6,12,24,36].map(m=>`<option value="${m}" ${+s.guardarDados===m?"selected":""}>${m} meses</option>`).join("")}</select>
+    <p class="help">Lei de proteção de dados (LGPD): o site apaga sozinho, todo dia, nome, telefone e endereço dos pedidos mais antigos que isso. As peças e os valores continuam. Baixe a planilha em Pedidos antes, se quiser guardar.</p>
+    <div class="row-actions"><button class="btn">Salvar</button>${CAT.demo?'<button type="button" class="btn alt" id="reset">Restaurar dados de exemplo</button>':""}</div></form>
+
+  <form class="form" id="senha" style="margin-top:28px"><h3 style="margin:0 0 4px">Senha do painel</h3>
+    <p class="help">Use uma senha só sua, com pelo menos 10 caracteres, letras e números. Não mande por WhatsApp. Ao trocar, os outros aparelhos saem do painel.</p>
+    <label for="pw-a">Senha atual</label><input id="pw-a" type="password" autocomplete="current-password">
+    <label for="pw-n">Nova senha</label><input id="pw-n" type="password" autocomplete="new-password" minlength="10">
+    <label for="pw-r">Repita a nova senha</label><input id="pw-r" type="password" autocomplete="new-password">
+    <p class="ferr" id="pw-msg"></p><div class="row-actions"><button class="btn">Trocar senha</button></div></form>
+
+  <form class="form" id="lgpd" style="margin-top:28px"><h3 style="margin:0 0 4px">Apagar os dados de uma cliente</h3>
+    <p class="help">Se uma cliente pedir para apagar os dados dela, digite o WhatsApp dela. Nome, telefone e endereço somem de todos os pedidos dela. As peças e os valores ficam.</p>
+    <label for="lg-tel">WhatsApp da cliente</label><input id="lg-tel" inputmode="tel" placeholder="(32) 90000-0000">
+    <div class="row-actions"><button class="btn alt danger">Apagar dados</button></div></form>`;
+  $("senha").onsubmit=async e=>{e.preventDefault();const m=$("pw-msg");m.textContent="";
+    if(val("pw-n")!==val("pw-r")){m.textContent="As duas senhas novas não são iguais.";return}
+    try{const r=await api("/api/admin/senha",{method:"POST",body:{atual:$("pw-a").value,nova:$("pw-n").value}});SS.set("psm-tk",r.token);SS.set("psm-fraca",null);toast("Senha trocada ✓");renderAdmin()}catch(err){m.textContent=err.message}};
+  $("lgpd").onsubmit=async e=>{e.preventDefault();const b=e.submitter||$("lgpd").querySelector("button");
+    if(digits(val("lg-tel")).length<10){toast("Digite o WhatsApp com DDD.");return}
+    if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Toque de novo para confirmar";return}
+    try{const r=await api("/api/admin/apagar-cliente",{method:"POST",body:{tel:val("lg-tel")}});b.dataset.sure="";b.textContent="Apagar dados";$("lg-tel").value="";
+      toast(r.pedidos.length?`Dados apagados de ${r.pedidos.length} pedido(s) ✓`:"Nenhum pedido com esse WhatsApp.")}catch(err){toast(err.message)}};
   $("cfg").onsubmit=async e=>{e.preventDefault();
-    try{await api("/api/admin/settings",{method:"PUT",body:{whatsapp:val("s-wa"),instagram:val("s-ig"),frete:+val("s-fr"),freteGratis:+val("s-fg"),retirada:val("s-ret"),avisos:[0,1,2].map(i=>val("s-av"+i))}});
+    try{await api("/api/admin/settings",{method:"PUT",body:{whatsapp:val("s-wa"),instagram:val("s-ig"),frete:+val("s-fr"),freteGratis:+val("s-fg"),retirada:val("s-ret"),avisos:[0,1,2].map(i=>val("s-av"+i)),guardarDados:+$("s-gd").value}});
       await loadCatalog();toast("Configurações salvas ✓")}catch(err){toast(err.message)}};
   const rs=$("reset"); if(rs) rs.onclick=async()=>{if(!rs.dataset.sure){rs.dataset.sure=1;rs.textContent="Toque de novo para apagar tudo";return}
     window.DEMO_RESET();LS.set("psm-meus",[]);cart=[];saveCart();await loadCatalog();toast("Dados de exemplo restaurados");renderAdmin()};
 }
+
+/* ============ Privacidade ============ */
+function openPriv(){
+  const m=+S().guardarDados||12, contato=S().whatsapp?`pelo WhatsApp <a href="${lojaLink("Olá! Quero saber sobre os meus dados pessoais na loja.")}" target="_blank" rel="noopener">${esc(fmtTel(S().whatsapp))}</a>`:"pelo Instagram da loja";
+  $("priv-out").innerHTML=`<h3 id="priv-t">Política de privacidade</h3><div class="privtxt">
+    <p>A <b>Patty Sonhos Moda</b> respeita a Lei Geral de Proteção de Dados (LGPD). Aqui explicamos, de forma simples, o que fazemos com os seus dados.</p>
+    <h4>O que guardamos</h4><p>${VIT?"Nada fica guardado neste site. O pedido vai direto para o WhatsApp da loja, com o nome, telefone, endereço (se for entrega) e observações que você escrever.":"Nome, WhatsApp, endereço de entrega (se escolher entrega), e-mail (só se pagar com Pix pelo Mercado Pago), as peças do pedido e as observações."}</p>
+    <h4>Para que usamos</h4><p>Só para separar, entregar e falar com você sobre o seu pedido. Não vendemos nem passamos seus dados para ninguém e não mandamos propaganda sem você pedir.</p>
+    ${VIT?"":`<h4>Pagamento</h4><p>Os dados do cartão são digitados direto no site seguro do Mercado Pago. A loja nunca vê nem guarda o número do seu cartão.</p>
+    <h4>Por quanto tempo</h4><p>Depois de <b>${m} meses</b>, os dados pessoais do pedido são apagados automaticamente. Ficam só as peças e os valores, para a contabilidade da loja.</p>`}
+    <h4>Seus direitos</h4><p>Você pode pedir, a qualquer momento, para ver, corrigir ou apagar os seus dados. É só falar com a loja ${contato}.</p>
+    <h4>Neste aparelho</h4><p>Para facilitar a próxima compra, o site lembra a sua sacola${VIT?"":", os seus dados de entrega e os seus últimos pedidos"} no próprio navegador. Nada disso é usado para rastrear você.</p></div>`;
+  $("privdlg").showModal();
+}
+const fmtTel=t=>{const d=digits(t).replace(/^55(?=\d{10,11}$)/,"");return d.length>=10?`(${d.slice(0,2)}) ${d.slice(2,-4)}-${d.slice(-4)}`:t};
+document.addEventListener("click",e=>{if(e.target.closest("[data-priv]")){e.preventDefault();openPriv()}});
 
 /* ============ Geral ============ */
 function applySettings(){

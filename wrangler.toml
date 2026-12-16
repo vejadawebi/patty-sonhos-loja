@@ -12,5 +12,14 @@ binding = "DB"
 database_name = "patty-loja"
 database_id = "COLOQUE-AQUI-O-ID-DO-BANCO"
 
+# Fotos enviadas pelo painel (crie o bucket antes: npx wrangler r2 bucket create patty-fotos)
+[[r2_buckets]]
+binding = "FOTOS"
+bucket_name = "patty-fotos"
+
+# Limpeza diária dos dados pessoais de pedidos antigos (LGPD), 3h da manhã de Brasília
+[triggers]
+crons = ["7 6 * * *"]
+
 [observability]
 enabled = true

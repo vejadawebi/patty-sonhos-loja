@@ -12,7 +12,9 @@ A demonstração é montada a partir da loja real. Depois de mudar `public/` ou 
 ```bash
 npm run demo
 ```
-Ela é publicada pelo GitHub Pages (branch `main`).
+Ela é publicada pelo GitHub Pages (branch `main`). O mesmo comando também monta:
+- `docs/vitrine/`: a versão vitrine, sem pagamento no site. A sacola manda o pedido pronto no WhatsApp da loja.
+- `docs/proposta/`: a proposta para o cliente, copiada da pasta `proposta/`.
 
 ## O que tem em cada pasta
 
@@ -45,11 +47,15 @@ Você precisa do Node.js instalado e de uma conta na Cloudflare.
    ```bash
    npx wrangler d1 create patty-loja
    ```
+   Crie também o lugar das fotos enviadas pelo painel (R2, armazenamento de arquivos; 10 GB grátis):
+   ```bash
+   npx wrangler r2 bucket create patty-fotos
+   ```
 4. Crie as tabelas no banco:
    ```bash
    npm run db:remote
    ```
-5. Defina a senha do painel. O comando pede para você digitar a senha.
+5. Defina a senha inicial do painel. O comando pede para você digitar a senha. Depois, a dona da loja troca por uma senha só dela em **Painel → Loja → Senha do painel**.
    ```bash
    npx wrangler secret put ADMIN_PASSWORD
    ```
@@ -94,7 +100,16 @@ Abra `https://SEU-SITE/#painel` e entre com a senha do passo 5.
 - **Produtos:** criar produto novo (fotos, nome, categoria, preço, tamanhos e descrição), trocar fotos, editar, esconder ou excluir. Preço, esgotados e "no site" mudam direto na lista. As fotos enviadas são cortadas no mesmo tamanho das outras da categoria.
 - **Cupons:** porcentagem, valor fixo ou frete grátis, com compra mínima, data de validade, liga/desliga e quantas vezes cada um foi usado.
 - **Pagamentos:** Pix na chave, Mercado Pago, cartão, pagamento na entrega e avisos de pedido.
-- **Loja:** WhatsApp, Instagram, frete, texto da retirada e os avisos da faixa rosa do topo.
+- **Pedidos → Baixar planilha:** todos os pedidos num arquivo que abre no Excel ou no Google Planilhas (serve de cópia de segurança).
+- **Loja:** WhatsApp, Instagram, frete, texto da retirada, os avisos da faixa rosa do topo, o prazo para apagar dados antigos, a troca de senha e o botão para apagar os dados de uma cliente.
+
+### Segurança e privacidade (LGPD)
+- A senha trocada no painel fica guardada só como "hash" (PBKDF2), nunca a senha em si. Trocar a senha desconecta os outros aparelhos.
+- 5 senhas erradas seguidas travam o login por 15 minutos. Se a senha for fraca, o painel avisa.
+- Todo dia de madrugada o site apaga nome, telefone, e-mail, endereço e observações dos pedidos mais antigos que o prazo escolhido (12 meses por padrão). As peças e os valores ficam. A tarefa diária está em `[triggers]` no `wrangler.toml`.
+- A cliente pode pedir para apagar os dados dela: use **Loja → Apagar os dados de uma cliente** ou o botão na ficha do pedido.
+- A política de privacidade fica no rodapé do site e no checkout.
+- Fotos enviadas pelo painel ficam no R2. Fotos antigas que estavam no banco continuam funcionando.
 
 A cliente acompanha o pedido em `https://SEU-SITE/#acompanhar`, com o número do pedido e os 4 últimos dígitos do telefone. Se o Pix ainda não foi pago, o QR Code e o código aparecem de novo ali.
 
@@ -123,4 +138,5 @@ Depois abra `http://localhost:8787`. A senha do painel fica no arquivo `.dev.var
 - Coloque os **preços reais** no painel. Os preços que vêm no código são só de partida.
 - Preencha o **WhatsApp da loja** em Configurações.
 - Revise os **cupons**: o banner da página inicial cita o cupom `BEMVINDA10`.
-- Crie uma página de **política de privacidade e trocas**, por causa da LGPD e do Código de Defesa do Consumidor. O site guarda nome, telefone, e-mail e endereço das clientes.
+- Revise a **política de privacidade** (rodapé do site) e combine a **política de trocas** com a loja (Código de Defesa do Consumidor).
+- Troque a **senha do painel** por uma forte, só da dona da loja.

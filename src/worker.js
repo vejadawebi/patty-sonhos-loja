@@ -1,8 +1,8 @@
 // Servidor da loja Patty Sonhos Moda (Cloudflare Worker + banco D1 + Mercado Pago)
-import { handleApi } from "./app.js";
+import { handleApi, limparDadosAntigos } from "./app.js";
 
-// Onde a loja guarda os dados: banco D1 da Cloudflare
-function d1Store(DB) {
+// Onde a loja guarda os dados: banco D1 da Cloudflare (fotos no R2, quando ligado)
+function d1Store(DB, FOTOS) {
   const getKV = async (k) => { const r = await DB.prepare("SELECT v FROM settings WHERE k=?").bind(k).first(); return r ? JSON.parse(r.v) : null; };
   const putKV = (k, v) => DB.prepare("INSERT INTO settings (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(k, JSON.stringify(v)).run();
   return {
@@ -26,8 +26,21 @@ function d1Store(DB) {
         COALESCE(SUM(CASE WHEN created>=? AND status NOT IN ('recebido','cancelado') THEN total ELSE 0 END),0) AS mes FROM orders`).bind(start, month).first(),
     couponUses: async () => Object.fromEntries((await DB.prepare(
       "SELECT json_extract(data,'$.cupom') AS c, COUNT(*) AS n FROM orders WHERE status!='cancelado' AND json_extract(data,'$.cupom') IS NOT NULL GROUP BY c").all()).results.map((r) => [r.c, r.n])),
-    putImage: (id, type, b64) => DB.prepare("INSERT INTO images (id, type, b64, created) VALUES (?, ?, ?, ?)").bind(id, type, b64, Date.now()).run(),
-    getImage: (id) => DB.prepare("SELECT type, b64 FROM images WHERE id=?").bind(id).first(),
+    allOrders: async () => (await DB.prepare("SELECT * FROM orders ORDER BY num DESC").all()).results,
+    oldOrders: async (before) => (await DB.prepare(
+      "SELECT * FROM orders WHERE created<? AND json_extract(data,'$.anon') IS NULL ORDER BY num LIMIT 500").bind(before).all()).results,
+    ordersByTel: async (tel) => (await DB.prepare(
+      "SELECT * FROM orders WHERE json_extract(data,'$.cliente.tel')=? OR json_extract(data,'$.cliente.tel')=?").bind(tel, tel.replace(/^55(?=\d{10,11}$)/, "")).all()).results,
+    // Fotos: no R2 (armazenamento de arquivos) quando o "FOTOS" está ligado; senão no próprio banco.
+    // Fotos antigas que estão no banco continuam funcionando.
+    putImage: (id, type, b64) => FOTOS
+      ? FOTOS.put(`img/${id}`, Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), { httpMetadata: { contentType: type } })
+      : DB.prepare("INSERT INTO images (id, type, b64, created) VALUES (?, ?, ?, ?)").bind(id, type, b64, Date.now()).run(),
+    getImage: async (id) => {
+      const o = FOTOS && (await FOTOS.get(`img/${id}`));
+      if (o) return { type: o.httpMetadata?.contentType || "image/webp", body: o.body };
+      return DB.prepare("SELECT type, b64 FROM images WHERE id=?").bind(id).first();
+    },
   };
 }
 
@@ -35,12 +48,16 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) {
-      try { return await handleApi(request, env, d1Store(env.DB), (p) => ctx.waitUntil(p)); }
+      try { return await handleApi(request, env, d1Store(env.DB, env.FOTOS), (p) => ctx.waitUntil(p)); }
       catch (e) {
         console.error(e);
         return new Response(JSON.stringify({ error: "Erro no servidor. Tente de novo." }), { status: 500, headers: { "content-type": "application/json; charset=utf-8" } });
       }
     }
     return env.ASSETS.fetch(request);
+  },
+  // Todo dia de madrugada: apaga os dados pessoais de pedidos antigos (prazo no painel → Loja)
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(limparDadosAntigos(d1Store(env.DB, env.FOTOS)).then((n) => n && console.log(`dados apagados de ${n} pedido(s)`)));
   },
 };

@@ -30,6 +30,7 @@ export const PRODUCTS = [
 ];
 
 export const DEFAULT_SETTINGS = {
+  guardarDados: 12, // meses que os dados pessoais dos pedidos ficam guardados (LGPD)
   whatsapp: "553299135559", // WhatsApp da loja: +55 32 9913-5559
   instagram: "pattysonhosmoda",
   frete: 12,               // frete fixo em R$

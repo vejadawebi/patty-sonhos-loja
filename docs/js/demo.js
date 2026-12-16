@@ -62,6 +62,9 @@ const store = {
   },
   putImage: async () => { throw new Error("sem servidor de fotos na demonstração"); },
   getImage: async () => null,
+  allOrders: async () => clone([...D.orders].sort((a, b) => b.num - a.num)),
+  oldOrders: async (before) => clone(D.orders.filter((o) => o.created < before && !JSON.parse(o.data).anon)),
+  ordersByTel: async (tel) => clone(D.orders.filter((o) => { const t = JSON.parse(o.data).cliente?.tel; return t && (t === tel || t === tel.replace(/^55(?=\d{10,11}$)/, "")); })),
 };
 
 // Mesmo formato do fetch: a página chama LOCAL_API(caminho, {method, body, headers})

@@ -132,15 +132,67 @@ async function validWebhookSignature(request, env, dataId) {
 }
 
 /* ---------------- painel: login ---------------- */
-async function makeToken(env) {
-  const exp = Date.now() + 7 * 864e5;
-  return `${exp}.${await hmacHex(env.ADMIN_PASSWORD, "adm:" + exp)}`;
+// A senha pode ser trocada no painel: fica só o "hash" (PBKDF2) no banco, nunca a senha.
+// Sem senha trocada vale a ADMIN_PASSWORD do servidor. Trocar a senha desconecta todos os aparelhos.
+const ITER = 100000;
+const b64 = (u8) => btoa(String.fromCharCode(...u8));
+async function pbkdf2(senha, saltB64, iter = ITER) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(senha), "PBKDF2", false, ["deriveBits"]);
+  const salt = Uint8Array.from(atob(saltB64), (c) => c.charCodeAt(0));
+  return b64(new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: iter }, key, 256)));
 }
-async function isAdmin(request, env) {
-  if (!env.ADMIN_PASSWORD) return false;
+export function senhaFraca(s) {
+  s = String(s || "");
+  if (s.length < 10) return "Use pelo menos 10 caracteres.";
+  if (!/[a-zA-Z]/.test(s) || !/\d/.test(s)) return "Misture letras e números.";
+  if (/^(.)\1+$/.test(s) || /^(1234567890|0123456789|senha|patty)/i.test(s)) return "Essa senha é fácil de adivinhar.";
+  return "";
+}
+const sessKey = (sec, env) => sec.adm ? sec.adm.key : env.ADMIN_PASSWORD;
+async function makeToken(sec, env) {
+  const exp = Date.now() + 7 * 864e5;
+  return `${exp}.${await hmacHex(sessKey(sec, env), "adm:" + exp)}`;
+}
+async function checkSenha(sec, env, senha) {
+  if (sec.adm) return safeEqual(await pbkdf2(senha, sec.adm.salt, sec.adm.iter), sec.adm.hash);
+  return !!env.ADMIN_PASSWORD && safeEqual(senha, env.ADMIN_PASSWORD);
+}
+async function isAdmin(request, env, sec) {
+  const k = sessKey(sec, env);
+  if (!k) return false;
   const [exp, sig] = (request.headers.get("authorization") || "").replace(/^Bearer /, "").split(".");
   if (!exp || !sig || +exp < Date.now()) return false;
-  return safeEqual(await hmacHex(env.ADMIN_PASSWORD, "adm:" + exp), sig);
+  return safeEqual(await hmacHex(k, "adm:" + exp), sig);
+}
+
+/* ---------------- privacidade (LGPD) ---------------- */
+// Apaga os dados pessoais de um pedido: fica só o primeiro nome, as peças e os valores.
+function anonimizar(o) {
+  return { ...o, cliente: { nome: String(o.cliente?.nome || "").split(" ")[0], tel: "", email: "" },
+    ship: { ...o.ship, end: o.ship?.tipo === "entrega" ? "(dados apagados)" : "" }, obs: "", nota: "", anon: Date.now() };
+}
+async function salvarAnon(store, o) {
+  const { num, status, created, total, pay, mp_id, ...data } = anonimizar(o);
+  await store.updateOrder(num, { status, data: JSON.stringify(data), mp_id: null });
+}
+// Roda todo dia (cron): apaga os dados pessoais dos pedidos mais antigos que o prazo da loja.
+export async function limparDadosAntigos(store, now = Date.now()) {
+  const s = await getSettings(store);
+  const meses = Math.max(1, +s.guardarDados || 12);
+  const rows = await store.oldOrders(now - meses * 30.44 * 864e5);
+  for (const r of rows) await salvarAnon(store, parseOrder(r));
+  return rows.length;
+}
+// Planilha (CSV com ; para abrir certinho no Excel em português)
+function csvPedidos(rows) {
+  const q = (v) => { v = String(v ?? ""); return /[;"\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+  const brl = (n) => (Math.round((+n || 0) * 100) / 100).toFixed(2).replace(".", ",");
+  const dt = (t) => t ? new Date(t - 3 * 3600e3).toISOString().slice(0, 16).replace("T", " ") : "";
+  const head = ["Pedido", "Data", "Status", "Cliente", "WhatsApp", "E-mail", "Pagamento", "Entrega", "Endereço", "Peças", "Subtotal", "Desconto", "Cupom", "Frete", "Total", "Rastreio", "Observações", "Nota da loja"];
+  const lines = rows.map(parseOrder).map((o) => [o.num, dt(o.created), o.status, o.cliente?.nome, o.cliente?.tel, o.cliente?.email, o.pay,
+    o.ship?.tipo, o.ship?.end, (o.items || []).map((l) => `${l.q}x ${l.name} (${l.s})`).join(" | "),
+    brl(o.sub), brl(o.desc), o.cupom || "", brl(o.frete), brl(o.total), o.rastreio, o.obs, o.nota].map(q).join(";"));
+  return "\ufeff" + [head.join(";"), ...lines].join("\r\n");
 }
 
 /* ---------------- rotas ---------------- */
@@ -156,7 +208,7 @@ export async function handleApi(request, env, store, bg = (p) => p) {
   if (m && method === "GET") {
     const img = await store.getImage(m[1]);
     if (!img) return new Response("não encontrada", { status: 404 });
-    const bin = Uint8Array.from(atob(img.b64), (c) => c.charCodeAt(0));
+    const bin = img.body || Uint8Array.from(atob(img.b64), (c) => c.charCodeAt(0));
     return new Response(bin, { headers: { "content-type": img.type, "cache-control": "public, max-age=31536000, immutable" } });
   }
 
@@ -255,13 +307,54 @@ export async function handleApi(request, env, store, bg = (p) => p) {
 
   /* ----- painel ----- */
   if (pathname === "/api/admin/login" && method === "POST") {
-    if (!env.ADMIN_PASSWORD) return fail("Defina a senha do painel (ADMIN_PASSWORD) no servidor.", 503);
+    const sec = await store.getSecrets();
+    if (!sec.adm && !env.ADMIN_PASSWORD) return fail("Defina a senha do painel (ADMIN_PASSWORD) no servidor.", 503);
     await new Promise((r) => setTimeout(r, env.DEMO ? 0 : 400)); // freia tentativas em sequência
-    if (!safeEqual(str(body.senha, 200), env.ADMIN_PASSWORD)) return fail("Senha incorreta.", 401);
-    return json({ token: await makeToken(env) });
+    // 5 senhas erradas seguidas: o painel trava por 15 minutos
+    const lock = sec.lock || { n: 0, ate: 0 };
+    if (lock.ate > Date.now()) return fail(`Muitas tentativas erradas. Tente de novo em ${Math.ceil((lock.ate - Date.now()) / 60e3)} min.`, 429);
+    const senha = str(body.senha, 200);
+    if (!(await checkSenha(sec, env, senha))) {
+      lock.n = (lock.n || 0) + 1; if (lock.n >= 5) { lock.ate = Date.now() + 15 * 60e3; lock.n = 0; }
+      sec.lock = lock; await store.putSecrets(sec);
+      return fail("Senha incorreta.", 401);
+    }
+    if (sec.lock) { delete sec.lock; await store.putSecrets(sec); }
+    return json({ token: await makeToken(sec, env), fraca: !!senhaFraca(senha) });
   }
   if (!pathname.startsWith("/api/admin/")) return fail("Não encontrado.", 404);
-  if (!(await isAdmin(request, env))) return fail("Entre no painel novamente.", 401);
+  if (!(await isAdmin(request, env, await store.getSecrets()))) return fail("Entre no painel novamente.", 401);
+
+  // Trocar a senha do painel
+  if (pathname === "/api/admin/senha" && method === "POST") {
+    const sec = await store.getSecrets();
+    if (!(await checkSenha(sec, env, str(body.atual, 200)))) return fail("A senha atual não confere.");
+    const nova = str(body.nova, 200), e = senhaFraca(nova);
+    if (e) return fail(e);
+    if (env.DEMO) return fail("Na demonstração a senha não pode ser trocada.");
+    const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+    sec.adm = { salt, iter: ITER, hash: await pbkdf2(nova, salt), key: b64(crypto.getRandomValues(new Uint8Array(32))) };
+    delete sec.lock;
+    await store.putSecrets(sec);
+    return json({ token: await makeToken(sec, env) });
+  }
+
+  // Planilha com todos os pedidos
+  if (pathname === "/api/admin/planilha" && method === "GET") {
+    const rows = await store.allOrders();
+    const dia = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+    return new Response(csvPedidos(rows), { headers: { "content-type": "text/csv; charset=utf-8", "cache-control": "no-store",
+      "content-disposition": `attachment; filename="pedidos-patty-sonhos-${dia}.csv"` } });
+  }
+
+  // Apagar os dados de um cliente (pedido da própria pessoa, LGPD): todos os pedidos com esse WhatsApp
+  if (pathname === "/api/admin/apagar-cliente" && method === "POST") {
+    const tel = digits(body.tel);
+    if (tel.length < 10) return fail("Informe o WhatsApp com DDD.");
+    const rows = (await store.ordersByTel(tel)).map(parseOrder).filter((o) => !o.anon);
+    for (const o of rows) await salvarAnon(store, o);
+    return json({ ok: true, pedidos: rows.map((o) => o.num) });
+  }
 
   // Pedidos
   if (pathname === "/api/admin/orders" && method === "GET") {
@@ -275,6 +368,7 @@ export async function handleApi(request, env, store, bg = (p) => p) {
   if (m && method === "PATCH") {
     const o = await loadOrder(store, +m[1]);
     if (!o) return fail("Pedido não encontrado.", 404);
+    if (body.apagarDados) { await salvarAnon(store, o); return json(await loadOrder(store, o.num)); }
     const status = ALL_STATUS.includes(body.status) ? body.status : o.status;
     const extra = {};
     if (body.rastreio !== undefined) extra.rastreio = str(body.rastreio, 60);
@@ -319,7 +413,8 @@ export async function handleApi(request, env, store, bg = (p) => p) {
   if (pathname === "/api/admin/settings" && method === "GET") {
     const [s, sec, uses] = await Promise.all([getSettings(store), store.getSecrets(), store.couponUses()]);
     const modes = payModes(s, sec, env);
-    return json({ ...s, uses, modes, mpConectado: !!mpToken(sec, env), mpViaServidor: !!env.MP_ACCESS_TOKEN, tgConectado: !!(sec.tgToken && s.telegram.chat), demo: !!env.DEMO });
+    return json({ ...s, uses, modes, mpConectado: !!mpToken(sec, env), mpViaServidor: !!env.MP_ACCESS_TOKEN, tgConectado: !!(sec.tgToken && s.telegram.chat), demo: !!env.DEMO,
+      senhaTrocada: !!sec.adm, r2: !!env.FOTOS });
   }
   if (pathname === "/api/admin/settings" && method === "PUT") {
     const s = await getSettings(store);
@@ -332,6 +427,7 @@ export async function handleApi(request, env, store, bg = (p) => p) {
       if (has("retirada")) s.retirada = str(body.retirada, 300);
       if (has("aceitaNaEntrega")) s.aceitaNaEntrega = !!body.aceitaNaEntrega;
       if (has("cartao")) s.cartao = !!body.cartao;
+      if (has("guardarDados")) s.guardarDados = [6, 12, 24, 36].includes(+body.guardarDados) ? +body.guardarDados : 12;
       if (has("avisos")) s.avisos = (Array.isArray(body.avisos) ? body.avisos : []).map((a) => str(a, 80)).filter(Boolean).slice(0, 4);
       if (has("cupons")) {
         const list = (Array.isArray(body.cupons) ? body.cupons : []).slice(0, 100).map(cleanCoupon);
